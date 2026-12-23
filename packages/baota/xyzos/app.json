@@ -10,7 +10,7 @@
             "s_version": []
         }
     ],
-    "appdesc": "部署在自己服务器上的浏览器桌面，管理文件、项目、聊天和 AI 智能体。",
+    "appdesc": "好看的 AI 协作桌面，部署在自己的服务器上，管理项目、聊天、文件和 AI 智能体。",
     "appstatus": 1,
     "home": "https://github.com/xyzphp/xyzos-deploy",
     "help": "https://github.com/xyzphp/xyzos-deploy#readme",

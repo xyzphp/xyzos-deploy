@@ -2,7 +2,7 @@
 
 <img src="assets/icons/xyzos-256.png" alt="XYZOS" width="96">
 
-XYZOS 是部署在自己服务器上的浏览器桌面。在一个桌面上管理文件、并排使用多个应用，与团队和 AI 智能体一起推进项目。
+XYZOS 是部署在自己服务器上的 AI 协作桌面。界面好看，团队和智能体在同一个桌面上聊天、排任务、交付成果，它也是前线部署工程师（FDE）的现场工作台。
 
 本仓库提供安装模板和面板安装包，不包含 XYZOS 源码。
 
@@ -79,4 +79,4 @@ docker compose exec xyzos /xyzos-migrate login-entry
 
 ---
 
-**English** · XYZOS is a self-hosted browser desktop for files, projects, chat and AI agents. This repository holds the deployment templates and panel packages, not the XYZOS source code. The templates and documentation are MIT licensed. The XYZOS program, image, name and logo are not covered by that license.
+**English** · XYZOS is a beautiful AI desktop that runs on your own server. Teammates and agents chat, plan and deliver in one place, and forward deployed engineers (FDEs) use it as their on-site workbench. This repository holds the deployment templates and panel packages, not the XYZOS source code. The templates and documentation are MIT licensed. The XYZOS program, image, name and logo are not covered by that license.
