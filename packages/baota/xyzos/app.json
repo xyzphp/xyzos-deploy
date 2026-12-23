@@ -6,7 +6,7 @@
     "appTypeCN": "实用工具",
     "appversion": [
         {
-            "m_version": "1.0.0",
+            "m_version": "1.0.0-rc.1",
             "s_version": []
         }
     ],
@@ -14,7 +14,7 @@
     "appstatus": 1,
     "home": "https://github.com/xyzphp/xyzos-deploy",
     "help": "https://github.com/xyzphp/xyzos-deploy#readme",
-    "updateat": 0,
+    "updateat": 1798044749,
     "reuse": true,
     "cpu": 0,
     "mem": 0,

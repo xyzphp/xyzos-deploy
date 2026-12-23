@@ -1,5 +1,5 @@
 appname=xyzos
-version=1.0.0
+version=1.0.0-rc.1
 display_name=XYZOS
 desc=部署在自己服务器上的浏览器桌面，管理文件、项目、聊天和 AI 智能体。
 source=thirdparty
@@ -13,4 +13,4 @@ desktop_applaunchname=xyzos.main
 service_port=12781
 checkport=true
 ctl_stop=true
-changelog=首个公开版本
+changelog=首个公开版本，可用 Docker Compose 安装，附带宝塔、1Panel 和飞牛 fnOS 安装包。 镜像支持 amd64 与 arm64，可用普通用户运行。 首次打开网页时输入安装码，再创建管理员账号。 使用 SQLite 时，升级数据库结构前先自动复制一份。 忘记密码或登录入口时，可在服务器上重置和查看。
