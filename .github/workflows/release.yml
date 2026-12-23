@@ -70,8 +70,10 @@ jobs:
       - name: Pack the panel apps
         run: |
           set -euo pipefail
-          tar -C packages/1panel -czf "$RUNNER_TEMP/xyzos-1panel-$VERSION.tar.gz" xyzos
-          tar -C apphub -czf "$RUNNER_TEMP/xyzos-baota-$VERSION.tar.gz" xyzos
+          # Panels unpack as root and may keep the owner, so it must not be this runner.
+          pack() { tar --owner=0 --group=0 --numeric-owner -C "$1" -czf "$RUNNER_TEMP/xyzos-$2-$VERSION.tar.gz" xyzos; }
+          pack packages/1panel 1panel
+          pack apphub baota
 
       - name: Commit, tag and publish
         env:
