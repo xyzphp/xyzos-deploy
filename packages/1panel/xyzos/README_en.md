@@ -2,6 +2,10 @@
 
 **XYZOS** is a self-hosted browser desktop. Manage files, work in several apps side by side, and move projects forward with your team and AI agents.
 
+## First visit
+
+Enter the setup code from the install parameters, then create the administrator account. For access over the internet, create a reverse proxy with HTTPS under Websites first and open its domain. Setup refuses `http://public-ip:port`.
+
 ## Features
 
 - **Desktop and windows**: Dock and taskbar layouts, with windows restored after a refresh.

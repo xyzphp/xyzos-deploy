@@ -28,19 +28,35 @@ XYZOS 是部署在自己服务器上的浏览器桌面。在一个桌面上管�
 git clone https://github.com/xyzphp/xyzos-deploy.git
 cd xyzos-deploy
 cp .env.example .env
+# 编辑 .env，填写 SETUP_CODE
 docker compose up -d
 ```
 
-不要提前手动创建 `data` 目录，让 Docker 自动创建，否则容器可能没有写入权限。
+然后打开访问地址，输入安装码，创建管理员账号，并保存页面显示的登录入口。没有填写 `SETUP_CODE` 时，安装页只在容器内部可用。
+
+默认以 root 用户运行，但去掉了全部能力，根文件系统只读。此时不要提前创建 `data` 目录，让 Docker 自动创建。要用普通用户运行时，先创建目录并设置所有者，再填写 `XYZOS_USER`：
+
+```sh
+mkdir data && sudo chown 10001:10001 data
+```
 
 ## 选择访问方式
 
 | 场景 | 设置 |
 | --- | --- |
 | 公网或云服务器 | 绑定域名并开启 HTTPS，由反向代理转发到 `127.0.0.1:12781`，见[反向代理](docs/reverse-proxy.md) |
-| 仅局域网 | `XYZOS_BIND` 填服务器的内网 IP，`COOKIE_SECURE` 改为 `false` |
+| 仅局域网 | `XYZOS_BIND` 填服务器的内网 IP，用 `http://内网IP:12781` 打开。密码会明文经过局域网 |
 
 XYZOS 不接受 `http://公网IP:端口` 这种访问方式，避免密码在公网明文传输。
+
+## 忘记密码或登录入口
+
+```sh
+docker compose exec xyzos /xyzos-migrate reset-password
+docker compose exec xyzos /xyzos-migrate login-entry
+```
+
+第一条显示一个新的随机密码，有多个管理员时用 `-user 账号名` 指定。第二条显示登录入口。
 
 ## 数据与升级
 

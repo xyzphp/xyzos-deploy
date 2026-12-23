@@ -19,27 +19,35 @@ additionalProperties:
       required: true
       rule: paramPort
       type: number
-    # "false" only for plain HTTP inside a private network.
-    - default: "true"
+    # Random by default. The setup page asks for it once.
+    - default: "xyzos"
       edit: true
-      envKey: COOKIE_SECURE
-      labelEn: Access Protocol
-      labelZh: "访问协议"
+      envKey: SETUP_CODE
+      labelEn: Setup Code
+      labelZh: "安装码"
       label:
-        en: "Access Protocol"
-        es-es: "Protocolo de acceso"
-        ja: "アクセスプロトコル"
-        ms: "Protokol akses"
-        pt-br: "Protocolo de acesso"
-        ru: "Протокол доступа"
-        ko: "접속 프로토콜"
-        zh-Hant: "存取協定"
-        zh: "访问协议"
-        tr: "Erişim protokolü"
+        en: "Setup Code"
+        es-es: "Código de instalación"
+        ja: "セットアップコード"
+        ms: "Kod persediaan"
+        pt-br: "Código de instalação"
+        ru: "Код установки"
+        ko: "설치 코드"
+        zh-Hant: "安裝碼"
+        zh: "安装码"
+        tr: "Kurulum kodu"
+      description:
+        en: "Entered once when you first open XYZOS. 8 or more letters, digits or symbols"
+        es-es: "Se introduce una vez al abrir XYZOS por primera vez. 8 o más letras, dígitos o símbolos"
+        ja: "XYZOS を初めて開くときに一度だけ入力します。英数字または記号で 8 文字以上"
+        ms: "Dimasukkan sekali semasa XYZOS dibuka kali pertama. 8 atau lebih huruf, digit atau simbol"
+        pt-br: "Informado uma vez ao abrir o XYZOS pela primeira vez. 8 ou mais letras, dígitos ou símbolos"
+        ru: "Вводится один раз при первом открытии XYZOS. Не менее 8 букв, цифр или символов"
+        ko: "XYZOS를 처음 열 때 한 번 입력합니다. 영문자, 숫자 또는 기호 8자 이상"
+        zh-Hant: "首次開啟 XYZOS 時輸入一次，至少 8 個字母、數字或符號"
+        zh: "首次打开 XYZOS 时输入一次，至少 8 个字母、数字或符号"
+        tr: "XYZOS ilk açıldığında bir kez girilir. En az 8 harf, rakam veya simge"
+      random: true
       required: true
-      type: select
-      values:
-        - label: "HTTPS"
-          value: "true"
-        - label: "HTTP (LAN)"
-          value: "false"
+      rule: paramComplexity
+      type: password

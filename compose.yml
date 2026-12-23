@@ -4,6 +4,8 @@ services:
   xyzos:
     image: ghcr.io/xyzphp/xyzos-deploy:${XYZOS_VERSION:?Set XYZOS_VERSION in .env}
     restart: unless-stopped
+    # An ordinary user works too if it owns ./data, see README.
+    user: ${XYZOS_USER:-0:0}
     init: true
     stop_grace_period: 30s
     read_only: true
@@ -25,6 +27,12 @@ services:
       SECRET_FILE: /var/lib/xyzos/session.secret
       LOGIN_PATH_FILE: /var/lib/xyzos/login-path
       DATABASE_PATH: /var/lib/xyzos/accounts.sqlite
-      # "false" only for plain HTTP inside a private network.
-      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      # Asked once by the setup page, so that nobody else can finish the installation.
+      SETUP_CODE: ${SETUP_CODE:-}
+      # "true" sends visitors to the login page instead of keeping its address private.
+      LOGIN_REDIRECT: ${LOGIN_REDIRECT:-false}
+      # The proxy of the host reaches the container through its gateway; people on the
+      # network may open the port directly.
+      TRUSTED_PROXIES: gateway
+      TRUSTED_PROXIES_ALLOW_DIRECT: "true"
       TZ: ${TZ:-Asia/Shanghai}

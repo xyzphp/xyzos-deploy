@@ -1,0 +1,26 @@
+[
+  {
+    "stepTitle": "设置安装码",
+    "items": [
+      {
+        "type": "password",
+        "field": "wizard_setup_code",
+        "label": "安装码",
+        "rules": [
+          {
+            "required": true,
+            "message": "请输入安装码"
+          },
+          {
+            "pattern": "^[A-Za-z0-9._~-]{8,64}$",
+            "message": "8 至 64 个字母、数字或 . _ ~ -"
+          }
+        ]
+      },
+      {
+        "type": "tips",
+        "helpText": "安装后首次打开 XYZOS 时输入，用来防止其他人抢先创建管理员。"
+      }
+    ]
+  }
+]

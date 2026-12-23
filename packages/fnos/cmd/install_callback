@@ -1,0 +1,8 @@
+#!/bin/bash
+# Runs as the application user, so the container user can write to the directory.
+# Docker would create a missing one for root.
+
+if ! mkdir -p "${TRIM_PKGVAR:?}/data" || ! chmod 700 "${TRIM_PKGVAR}/data"; then
+  echo "无法创建数据目录" > "${TRIM_TEMP_LOGFILE:-/dev/stderr}"
+  exit 1
+fi

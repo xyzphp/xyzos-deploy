@@ -20,4 +20,16 @@ docker compose start
 2. 修改 `.env` 中的 `XYZOS_VERSION`。
 3. 运行 `docker compose pull && docker compose up -d`。
 
-新版本可能升级数据库结构。旧版本不能打开升级后的数据库，退回旧版本时需要同时恢复升级前的备份。
+新版本可能升级数据库结构。使用默认的 SQLite 时，程序会先把数据库复制到 `data/backups/releases/`，保留最近 3 份；复制失败时不升级，旧版本仍可使用。它不含文件和会话密钥，不能代替上面的备份。
+
+## 退回旧版本
+
+旧版本不能打开升级后的数据库，需要同时恢复升级前的副本。升级后写入的数据会丢失。
+
+```sh
+docker compose stop
+ls data/backups/releases
+docker compose run --rm --entrypoint /xyzos-migrate xyzos release-restore -snapshot 副本文件名
+```
+
+再把 `.env` 中的 `XYZOS_VERSION` 改回旧版本，运行 `docker compose up -d`。被替换的数据库保留为 `data/accounts.sqlite.failed-时间`，确认不需要后手动删除。

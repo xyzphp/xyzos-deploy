@@ -48,11 +48,11 @@
             "unit": ""
         },
         {
-            "attr": "cookie_secure",
-            "name": "使用 HTTPS 访问",
-            "type": "string",
-            "default": "true",
-            "suffix": "通过 HTTPS 域名访问填 true，仅局域网 HTTP 访问填 false",
+            "attr": "setup_code",
+            "name": "安装码",
+            "type": "password",
+            "default": "",
+            "suffix": "首次打开网页时输入一次，至少 8 个字母、数字或符号，不含空格",
             "unit": ""
         },
         {
@@ -86,10 +86,10 @@
             "desc": "端口"
         },
         {
-            "key": "cookie_secure",
-            "type": "string",
+            "key": "setup_code",
+            "type": "password",
             "default": null,
-            "desc": "是否通过 HTTPS 访问"
+            "desc": "安装码"
         },
         {
             "key": "app_path",

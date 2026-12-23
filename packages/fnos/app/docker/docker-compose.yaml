@@ -3,6 +3,8 @@ services:
     image: ghcr.io/xyzphp/xyzos-deploy:1.0.0
     container_name: xyzos
     restart: unless-stopped
+    # The application user of fnOS. cmd/install_callback creates its data directory.
+    user: "${TRIM_UID}:${TRIM_GID}"
     init: true
     read_only: true
     cap_drop:
@@ -22,6 +24,10 @@ services:
       SECRET_FILE: /var/lib/xyzos/session.secret
       LOGIN_PATH_FILE: /var/lib/xyzos/login-path
       DATABASE_PATH: /var/lib/xyzos/accounts.sqlite
-      # Opened over plain HTTP inside the home network.
-      COOKIE_SECURE: "false"
+      SETUP_CODE: ${wizard_setup_code:-}
+      LOGIN_REDIRECT: "true"
+      # The proxy of the host reaches the container through its gateway; people on the
+      # network may open the port directly.
+      TRUSTED_PROXIES: gateway
+      TRUSTED_PROXIES_ALLOW_DIRECT: "true"
       TZ: Asia/Shanghai
