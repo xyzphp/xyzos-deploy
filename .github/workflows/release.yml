@@ -65,9 +65,13 @@ jobs:
       - name: Install it like the README says
         run: scripts/check-install.sh
 
-      # Local apps of 1Panel are unpacked into /opt/1panel/resource/apps/local.
-      - name: Pack the 1Panel app
-        run: tar -C packages/1panel -czf "$RUNNER_TEMP/xyzos-1panel-$VERSION.tar.gz" xyzos
+      # Local apps of 1Panel are unpacked into /opt/1panel/resource/apps/local. Baota
+      # imports the other archive as an external app.
+      - name: Pack the panel apps
+        run: |
+          set -euo pipefail
+          tar -C packages/1panel -czf "$RUNNER_TEMP/xyzos-1panel-$VERSION.tar.gz" xyzos
+          tar -C apphub -czf "$RUNNER_TEMP/xyzos-baota-$VERSION.tar.gz" xyzos
 
       - name: Commit, tag and publish
         env:
@@ -88,7 +92,7 @@ jobs:
           fi
           auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push --atomic origin "${refs[@]}"
-          gh release create "v$VERSION" "$RUNNER_TEMP/xyzos-1panel-$VERSION.tar.gz" \
+          gh release create "v$VERSION" "$RUNNER_TEMP/xyzos-1panel-$VERSION.tar.gz" "$RUNNER_TEMP/xyzos-baota-$VERSION.tar.gz" \
             --verify-tag --title "XYZOS $VERSION" --notes-file "$RUNNER_TEMP/notes.md" "${options[@]}"
           {
             echo "Published [XYZOS $VERSION](https://github.com/$GITHUB_REPOSITORY/releases/tag/v$VERSION)"

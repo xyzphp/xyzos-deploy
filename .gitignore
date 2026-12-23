@@ -1,5 +1,6 @@
 .env
 !packages/baota/xyzos/xyzos/.env
+!apphub/xyzos/*/.env
 data/
 !packages/1panel/xyzos/*/data/
 *.fpk

@@ -16,6 +16,7 @@ check "packages/1panel/xyzos/$version/docker-compose.yml" \
   CONTAINER_NAME=xyzos PANEL_APP_PORT_HTTP=12781 SETUP_CODE=example-code
 # The other values come from the .env next to it.
 check packages/baota/xyzos/xyzos/docker-compose.yml SETUP_CODE=example-code
+check "apphub/xyzos/$version/docker-compose.yml" SETUP_CODE=example-code
 check packages/fnos/app/docker/docker-compose.yaml \
   TRIM_UID=1000 TRIM_GID=1000 TRIM_SERVICE_PORT=12781 TRIM_PKGVAR=/tmp/xyzos wizard_setup_code=example-code
 for script in packages/fnos/cmd/*; do bash -n "$script"; done

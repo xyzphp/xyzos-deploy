@@ -4,11 +4,14 @@
 
 | 目录 | 用途 | 提交前还需要 |
 | --- | --- | --- |
-| [1panel](1panel) | 1Panel 本地应用包 | 镜像发布，在 1Panel 上实测安装、升级和卸载 |
-| [baota](baota) | 宝塔官方应用仓库格式 | 镜像发布，按官方仓库顺序填写 `appid`，在宝塔上实测 |
-| [fnos](fnos) | 飞牛 fnOS 打包工程 | 镜像发布，在真机上确认容器用户、数据目录权限和卸载时的数据处理，再签名打包 |
+| [1panel](1panel) | 1Panel 本地应用包 | 在 1Panel 上实测安装、升级和卸载 |
+| [baota](baota) | 宝塔官方应用仓库格式 | 按官方仓库顺序填写 `appid`，在宝塔上实测 |
+| [apphub](../apphub) | 宝塔「外部应用」，用法见[宝塔面板](../docs/baota.md) | 在宝塔上实测导入和安装 |
+| [fnos](fnos) | 飞牛 fnOS 打包工程 | 在真机上确认容器用户、数据目录权限和卸载时的数据处理，再签名打包 |
 
-修改参数时三个目录需要同步。飞牛签名用的私钥、CSR 和证书不能放进仓库。
+`apphub/` 由 `baota/` 生成，不要直接修改。改完 `baota/` 后运行 `scripts/release.py sync`，两边不一致时检查会失败。
+
+修改参数时三个安装包需要同步。飞牛签名用的私钥、CSR 和证书不能放进仓库。
 
 ## 发布新版本
 
@@ -24,7 +27,7 @@
 本地可以先检查：
 
 ```sh
-scripts/release.py check       # 所有模板的版本号一致
+scripts/release.py check       # 所有模板的版本号一致，apphub/ 与 baota/ 一致
 scripts/check-templates.sh     # Compose 能读取每个模板
 scripts/check-install.sh       # 实际安装 .env.example 中的版本
 ```

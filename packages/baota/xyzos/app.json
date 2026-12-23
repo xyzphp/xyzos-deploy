@@ -6,8 +6,10 @@
     "appTypeCN": "实用工具",
     "appversion": [
         {
-            "m_version": "1.0.0",
-            "s_version": []
+            "m_version": "1",
+            "s_version": [
+                "0.0"
+            ]
         }
     ],
     "appdesc": "好看的 AI 协作桌面，部署在自己的服务器上，管理项目、聊天、文件和 AI 智能体。",
@@ -50,7 +52,7 @@
             "name": "安装码",
             "type": "password",
             "default": "",
-            "suffix": "首次打开网页时输入一次，至少 8 个字母、数字或符号，不含空格",
+            "suffix": "必填，首次打开网页时输入一次。至少 8 位，只用字母和数字",
             "unit": ""
         },
         {

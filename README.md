@@ -19,7 +19,7 @@ XYZOS 是部署在自己服务器上的 AI 协作桌面。界面好看，团队�
 | 平台 | 安装包 | 状态 |
 | --- | --- | --- |
 | Docker Compose | [compose.yml](compose.yml) | 每个版本发布前都经过安装检查 |
-| 宝塔面板 | [packages/baota](packages/baota) | 草案，未提交 |
+| 宝塔面板 | [外部应用](docs/baota.md) | 可以导入，未在面板上实测，未提交官方商店 |
 | 1Panel | [packages/1panel](packages/1panel) | 草案，未提交 |
 | 飞牛 fnOS | [packages/fnos](packages/fnos) | 草案，未提交 |
 

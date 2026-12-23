@@ -2,6 +2,7 @@
 """Keeps the version of every template in step.
 
   release.py check                          all templates name the same version
+  release.py sync                           rebuild apphub/ from packages/baota
   release.py prepare 1.0.0 --notes FILE     switch them to a version and write
                                             its release notes to FILE
 
@@ -14,6 +15,7 @@ import datetime
 import json
 import pathlib
 import re
+import shutil
 import sys
 import time
 
@@ -27,6 +29,8 @@ FIRST_RELEASE_NOTE = re.compile(r"<!-- before-first-release -->.*?<!-- /before-f
 
 ONEPANEL = ROOT / "packages/1panel/xyzos"
 BAOTA = ROOT / "packages/baota/xyzos/app.json"
+# What Baota imports as an external app. Always built from the package above.
+APPHUB = ROOT / "apphub/xyzos"
 # File and pattern; the group is the version.
 LINES = [
     (ROOT / ".env.example", rf"^XYZOS_VERSION=({VERSION})$"),
@@ -66,17 +70,58 @@ def versions():
         found[str(path.relative_to(ROOT))] = matches[0]
     found[str(onepanel_directory().relative_to(ROOT)) + "/"] = onepanel_directory().name
     listed = json.loads(read(BAOTA))["appversion"]
-    if len(listed) != 1 or listed[0]["s_version"]:
+    if len(listed) != 1 or len(listed[0]["s_version"]) > 1:
         fail(f"{BAOTA.relative_to(ROOT)} must list one version")
-    found[str(BAOTA.relative_to(ROOT))] = listed[0]["m_version"]
+    found[str(BAOTA.relative_to(ROOT))] = ".".join([listed[0]["m_version"], *listed[0]["s_version"]])
     return found
 
 
-def check():
+def baota_version(version):
+    """Baota joins both parts with a dot, and offers updates by comparing the second
+    one as a number. A preview has no number to compare."""
+    if "-" in version:
+        return {"m_version": version, "s_version": []}
+    major, rest = version.split(".", 1)
+    return {"m_version": major, "s_version": [rest]}
+
+
+def apphub_files(version):
+    app = json.loads(read(BAOTA))
+    app["appid"] = -1  # Marks an external app.
+    files = {
+        "app.json": (json.dumps(app, ensure_ascii=False, indent=4) + "\n").encode(),
+        "icon.png": (BAOTA.parent / "ico-dkapp_xyzos.png").read_bytes(),
+    }
+    # The panel installs from the directory of the version, and shows the Compose file
+    # from latest/ whatever the version is.
+    for directory in (version, "latest"):
+        for name in ("docker-compose.yml", ".env"):
+            files[f"{directory}/{name}"] = (BAOTA.parent / "xyzos" / name).read_bytes()
+    return files
+
+
+def sync(version):
+    if APPHUB.exists():
+        shutil.rmtree(APPHUB)
+    for name, content in apphub_files(version).items():
+        path = APPHUB / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
+
+
+def same_version():
     found = versions()
     if len(set(found.values())) != 1:
         fail("the templates name different versions:\n" + "\n".join(f"  {name}: {version}" for name, version in found.items()))
     return next(iter(found.values()))
+
+
+def check():
+    version = same_version()
+    present = {str(path.relative_to(APPHUB)): path.read_bytes() for path in APPHUB.rglob("*") if path.is_file()}
+    if present != apphub_files(version):
+        fail("apphub/ differs from packages/baota; run scripts/release.py sync")
+    return version
 
 
 def unreleased_notes(changelog):
@@ -109,7 +154,7 @@ def prepare(version, notes_file, today):
     if directory.name != version:
         directory.rename(ONEPANEL / version)
     app = json.loads(read(BAOTA))
-    app["appversion"] = [{"m_version": version, "s_version": []}]
+    app["appversion"] = [baota_version(version)]
     app["updateat"] = int(time.time())
     BAOTA.write_text(json.dumps(app, ensure_ascii=False, indent=4) + "\n", encoding="utf-8")
     # fnOS shows one line.
@@ -119,6 +164,7 @@ def prepare(version, notes_file, today):
     if count != 1:
         fail("packages/fnos/manifest must have one changelog line")
     manifest.write_text(text, encoding="utf-8")
+    sync(version)
 
     if not preview:
         changelog.write_text(f"{head}{UNRELEASED}\n\n## {version}（{today}）\n\n{notes}\n{older}", encoding="utf-8")
@@ -135,11 +181,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("check")
+    commands.add_parser("sync")
     preparing = commands.add_parser("prepare")
     preparing.add_argument("version")
     preparing.add_argument("--notes")
     arguments = parser.parse_args()
     if arguments.command == "check":
+        print(check())
+    elif arguments.command == "sync":
+        sync(same_version())
         print(check())
     else:
         prepare(arguments.version, arguments.notes, datetime.date.today().isoformat())
