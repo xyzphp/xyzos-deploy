@@ -1,0 +1,32 @@
+name: XYZOS
+tags:
+  - "实用工具"
+title: "部署在自己服务器上的浏览器桌面"
+description: "部署在自己服务器上的浏览器桌面"
+additionalProperties:
+  key: xyzos
+  name: XYZOS
+  tags:
+    - Tool
+  shortDescZh: "部署在自己服务器上的浏览器桌面"
+  shortDescEn: "Self-hosted browser desktop for files, projects, chat and AI agents"
+  description:
+    en: "Self-hosted browser desktop for files, projects, chat and AI agents"
+    es-es: "Escritorio web autoalojado para archivos, proyectos, chat y agentes de IA"
+    ja: "ファイル、プロジェクト、チャット、AI エージェントを扱うセルフホスト型ブラウザデスクトップ"
+    ms: "Desktop pelayar hos kendiri untuk fail, projek, sembang dan ejen AI"
+    pt-br: "Área de trabalho no navegador auto-hospedada para arquivos, projetos, chat e agentes de IA"
+    ru: "Самостоятельно размещаемый рабочий стол в браузере для файлов, проектов, чата и ИИ-агентов"
+    ko: "파일, 프로젝트, 채팅, AI 에이전트를 위한 셀프 호스팅 브라우저 데스크톱"
+    zh-Hant: "部署在自己伺服器上的瀏覽器桌面"
+    zh: "部署在自己服务器上的浏览器桌面"
+    tr: "Dosyalar, projeler, sohbet ve yapay zekâ ajanları için kendi barındırdığınız tarayıcı masaüstü"
+  type: tool
+  crossVersionUpdate: true
+  limit: 0
+  architectures:
+    - amd64
+    - arm64
+  website: https://github.com/xyzphp/xyzos-deploy
+  github: https://github.com/xyzphp/xyzos-deploy
+  document: "https://github.com/xyzphp/xyzos-deploy#readme"

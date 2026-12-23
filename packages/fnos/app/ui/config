@@ -1,0 +1,13 @@
+{
+  ".url": {
+    "xyzos.main": {
+      "title": "XYZOS",
+      "icon": "images/icon_{0}.png",
+      "type": "url",
+      "protocol": "http",
+      "port": "12781",
+      "url": "/",
+      "allUsers": true
+    }
+  }
+}

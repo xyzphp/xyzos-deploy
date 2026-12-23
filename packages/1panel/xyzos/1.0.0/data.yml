@@ -1,0 +1,45 @@
+additionalProperties:
+  formFields:
+    - default: 12781
+      edit: true
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: Port
+      labelZh: "端口"
+      label:
+        en: "Port"
+        es-es: "Puerto"
+        ja: "ポート"
+        ms: "Port"
+        pt-br: "Porta"
+        ru: "Порт"
+        ko: "포트"
+        zh-Hant: "埠"
+        zh: "端口"
+        tr: "Bağlantı Noktası"
+      required: true
+      rule: paramPort
+      type: number
+    # "false" only for plain HTTP inside a private network.
+    - default: "true"
+      edit: true
+      envKey: COOKIE_SECURE
+      labelEn: Access Protocol
+      labelZh: "访问协议"
+      label:
+        en: "Access Protocol"
+        es-es: "Protocolo de acceso"
+        ja: "アクセスプロトコル"
+        ms: "Protokol akses"
+        pt-br: "Protocolo de acesso"
+        ru: "Протокол доступа"
+        ko: "접속 프로토콜"
+        zh-Hant: "存取協定"
+        zh: "访问协议"
+        tr: "Erişim protokolü"
+      required: true
+      type: select
+      values:
+        - label: "HTTPS"
+          value: "true"
+        - label: "HTTP (LAN)"
+          value: "false"

@@ -1,0 +1,18 @@
+#!/bin/bash
+# fnOS starts and stops the Compose project itself. Only status is answered here.
+
+case "$1" in
+  start | stop)
+    exit 0
+    ;;
+  status)
+    if [ "$(docker inspect --format '{{.State.Running}}' xyzos 2>/dev/null)" = "true" ]; then
+      exit 0
+    fi
+    exit 3
+    ;;
+  *)
+    echo "Unknown command: $1" > "${TRIM_TEMP_LOGFILE:-/dev/stderr}"
+    exit 1
+    ;;
+esac

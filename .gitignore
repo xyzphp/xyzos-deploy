@@ -1,0 +1,11 @@
+.env
+!packages/baota/xyzos/xyzos/.env
+data/
+!packages/1panel/xyzos/*/data/
+*.fpk
+# fnOS signing material must never enter the repository.
+*.key
+*.csr
+*.crt
+*.pem
+.DS_Store

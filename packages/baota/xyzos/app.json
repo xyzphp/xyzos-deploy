@@ -1,0 +1,125 @@
+{
+    "appid": 0,
+    "appname": "xyzos",
+    "apptitle": "XYZOS",
+    "apptype": "Tools",
+    "appTypeCN": "实用工具",
+    "appversion": [
+        {
+            "m_version": "1",
+            "s_version": [
+                "0.0"
+            ]
+        }
+    ],
+    "appdesc": "部署在自己服务器上的浏览器桌面，管理文件、项目、聊天和 AI 智能体。",
+    "appstatus": 1,
+    "home": "https://github.com/xyzphp/xyzos-deploy",
+    "help": "https://github.com/xyzphp/xyzos-deploy#readme",
+    "updateat": 0,
+    "reuse": true,
+    "cpu": 0,
+    "mem": 0,
+    "disk": 10240,
+    "depend": null,
+    "field": [
+        {
+            "attr": "domain",
+            "name": "域名",
+            "type": "textarea",
+            "default": "",
+            "suffix": "浏览器访问的域名。公网访问必须绑定域名并开启 HTTPS",
+            "unit": ""
+        },
+        {
+            "attr": "allow_access",
+            "name": "允许外部访问",
+            "type": "checkbox",
+            "default": false,
+            "suffix": "仅局域网直接访问端口时勾选。已设置域名时不要勾选",
+            "unit": ""
+        },
+        {
+            "attr": "web_http_port",
+            "name": "端口",
+            "type": "number",
+            "default": 12781,
+            "suffix": "",
+            "unit": ""
+        },
+        {
+            "attr": "cookie_secure",
+            "name": "使用 HTTPS 访问",
+            "type": "string",
+            "default": "true",
+            "suffix": "通过 HTTPS 域名访问填 true，仅局域网 HTTP 访问填 false",
+            "unit": ""
+        },
+        {
+            "attr": "cpus",
+            "name": "cpu核心数限制",
+            "type": "number",
+            "default": 0,
+            "suffix": "0为不限制,最大可用核心数为: ",
+            "unit": ""
+        },
+        {
+            "attr": "memory_limit",
+            "name": "内存限制",
+            "type": "number",
+            "default": 0,
+            "suffix": "0为不限制,最大可用内存为: ",
+            "unit": ""
+        }
+    ],
+    "env": [
+        {
+            "key": "version",
+            "type": "string",
+            "default": null,
+            "desc": "版本号"
+        },
+        {
+            "key": "web_http_port",
+            "type": "port",
+            "default": null,
+            "desc": "端口"
+        },
+        {
+            "key": "cookie_secure",
+            "type": "string",
+            "default": null,
+            "desc": "是否通过 HTTPS 访问"
+        },
+        {
+            "key": "app_path",
+            "type": "path",
+            "default": null,
+            "desc": "应用数据目录"
+        },
+        {
+            "key": "host_ip",
+            "type": "string",
+            "default": null,
+            "desc": "主机IP"
+        },
+        {
+            "key": "cpus",
+            "type": "number",
+            "default": null,
+            "desc": "CPU核心数限制"
+        },
+        {
+            "key": "memory_limit",
+            "type": "number",
+            "default": null,
+            "desc": "内存大小限制"
+        }
+    ],
+    "volumes": {
+        "data": {
+            "type": "path",
+            "desc": "账号、文件、设置和会话密钥"
+        }
+    }
+}

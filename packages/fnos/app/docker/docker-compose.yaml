@@ -1,0 +1,27 @@
+services:
+  xyzos:
+    image: ghcr.io/xyzphp/xyzos-deploy:1.0.0
+    container_name: xyzos
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777
+    ports:
+      - "${TRIM_SERVICE_PORT}:12781"
+    volumes:
+      - "${TRIM_PKGVAR}/data:/var/lib/xyzos"
+    environment:
+      LISTEN_ADDR: 0.0.0.0:12781
+      DATA_DIR: /var/lib/xyzos
+      SECRET_FILE: /var/lib/xyzos/session.secret
+      LOGIN_PATH_FILE: /var/lib/xyzos/login-path
+      DATABASE_PATH: /var/lib/xyzos/accounts.sqlite
+      # Opened over plain HTTP inside the home network.
+      COOKIE_SECURE: "false"
+      TZ: Asia/Shanghai

@@ -1,0 +1,16 @@
+appname=xyzos
+version=1.0.0
+display_name=XYZOS
+desc=部署在自己服务器上的浏览器桌面，管理文件、项目、聊天和 AI 智能体。
+source=thirdparty
+platform=x86
+maintainer=xyzphp
+maintainer_url=https://github.com/xyzphp/xyzos-deploy
+distributor=xyzphp
+distributor_url=https://github.com/xyzphp/xyzos-deploy
+desktop_uidir=ui
+desktop_applaunchname=xyzos.main
+service_port=12781
+checkport=true
+ctl_stop=true
+changelog=首个公开版本

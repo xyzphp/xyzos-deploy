@@ -1,0 +1,61 @@
+# XYZOS 部署
+
+<img src="assets/icons/xyzos-256.png" alt="XYZOS" width="96">
+
+XYZOS 是部署在自己服务器上的浏览器桌面。在一个桌面上管理文件、并排使用多个应用，与团队和 AI 智能体一起推进项目。
+
+本仓库提供安装模板和面板安装包，不包含 XYZOS 源码。
+
+> [!IMPORTANT]
+> **首个公开版本还在准备中。** 模板引用的镜像尚未发布，目前不能安装，参数在发布前可能调整。发布后会在 [Releases](https://github.com/xyzphp/xyzos-deploy/releases) 公布。
+
+## 支持的平台
+
+| 平台 | 安装包 | 状态 |
+| --- | --- | --- |
+| Docker Compose | [compose.yml](compose.yml) | 草案 |
+| 宝塔面板 | [packages/baota](packages/baota) | 草案，未提交 |
+| 1Panel | [packages/1panel](packages/1panel) | 草案，未提交 |
+| 飞牛 fnOS | [packages/fnos](packages/fnos) | 草案，未提交 |
+
+计划支持 `linux/amd64` 与 `linux/arm64`。
+
+## 使用 Docker Compose 安装
+
+发布后按以下步骤安装，需要 Docker Engine 与 Compose 插件。
+
+```sh
+git clone https://github.com/xyzphp/xyzos-deploy.git
+cd xyzos-deploy
+cp .env.example .env
+docker compose up -d
+```
+
+不要提前手动创建 `data` 目录，让 Docker 自动创建，否则容器可能没有写入权限。
+
+## 选择访问方式
+
+| 场景 | 设置 |
+| --- | --- |
+| 公网或云服务器 | 绑定域名并开启 HTTPS，由反向代理转发到 `127.0.0.1:12781`，见[反向代理](docs/reverse-proxy.md) |
+| 仅局域网 | `XYZOS_BIND` 填服务器的内网 IP，`COOKIE_SECURE` 改为 `false` |
+
+XYZOS 不接受 `http://公网IP:端口` 这种访问方式，避免密码在公网明文传输。
+
+## 数据与升级
+
+账号、文件、设置和会话密钥都在 `data` 目录。升级前先备份，见[备份与升级](docs/backup-upgrade.md)。
+
+安装模板默认不挂载 `docker.sock`。需要由 XYZOS 管理容器或运行本机沙箱时须另行配置，挂载后 XYZOS 等同于拥有宿主机的 root 权限。
+
+## 反馈
+
+使用问题和安装包问题请提交 [Issue](https://github.com/xyzphp/xyzos-deploy/issues)。安全问题请按[安全策略](SECURITY.md)私下报告。
+
+## 许可
+
+本仓库的模板、脚本和文档采用 [MIT 许可证](LICENSE)。XYZOS 程序和镜像、名称与标识不在 MIT 许可范围内，使用条款随首个公开版本发布。
+
+---
+
+**English** · XYZOS is a self-hosted browser desktop for files, projects, chat and AI agents. This repository holds the deployment templates and panel packages, not the XYZOS source code. The first public image has not been released yet, so the templates cannot be installed today. The templates and documentation are MIT licensed. The XYZOS program, image, name and logo are not covered by that license.

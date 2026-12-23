@@ -1,0 +1,30 @@
+name: xyzos
+
+services:
+  xyzos:
+    image: ghcr.io/xyzphp/xyzos-deploy:${XYZOS_VERSION:?Set XYZOS_VERSION in .env}
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 30s
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777
+    ports:
+      - "${XYZOS_BIND:-127.0.0.1}:${XYZOS_PORT:-12781}:12781"
+    volumes:
+      # Accounts, files, settings and the session key. Back up the whole directory.
+      - ./data:/var/lib/xyzos
+    environment:
+      LISTEN_ADDR: 0.0.0.0:12781
+      DATA_DIR: /var/lib/xyzos
+      SECRET_FILE: /var/lib/xyzos/session.secret
+      LOGIN_PATH_FILE: /var/lib/xyzos/login-path
+      DATABASE_PATH: /var/lib/xyzos/accounts.sqlite
+      # "false" only for plain HTTP inside a private network.
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      TZ: ${TZ:-Asia/Shanghai}
