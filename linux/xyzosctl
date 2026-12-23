@@ -1,0 +1,122 @@
+#!/usr/bin/env bash
+# Manages an XYZOS installation made by install.sh, with or without Docker.
+set -euo pipefail
+
+DIR="@DIR@"
+RELEASES="https://github.com/xyzphp/xyzos-deploy/releases"
+
+usage() {
+  cat <<'TEXT'
+用法：xyzosctl <命令>
+
+  status            查看运行状态和版本
+  start | stop | restart
+  logs              持续查看日志，按 Ctrl+C 退出
+  login-entry       显示登录入口
+  reset-password    重置管理员密码，有多个管理员时加 -user 账号名
+  update [版本号]   升级到最新正式版或指定版本，升级前请先备份
+  docker on | off   允许或禁止使用本机 Docker（仅直接安装的版本）
+  uninstall         卸载程序，保留数据。加 --yes 不再确认
+TEXT
+}
+fail() { echo "错误：$*" >&2; exit 1; }
+
+[[ $# -gt 0 ]] || { usage; exit 2; }
+case "$1" in -h|--help|help) usage; exit 0 ;; esac
+[[ "$(id -u)" == 0 ]] || fail "请用 root 运行，例如 sudo xyzosctl $*"
+[[ -f "$DIR/install.conf" ]] || fail "没有找到 $DIR/install.conf"
+# Written by install.sh: MODE and VERSION.
+# shellcheck disable=SC1091
+source "$DIR/install.conf"
+
+compose() { docker compose --project-directory "$DIR" --file "$DIR/compose.yml" "$@"; }
+maintain() {
+  if [[ "$MODE" == docker ]]; then
+    compose exec -T xyzos /xyzos-migrate "$@"
+  else
+    # As the service user, so that new files keep the right owner.
+    runuser -u xyzos -- "$DIR/xyzos" "$@"
+  fi
+}
+service() {
+  if [[ "$MODE" == native ]]; then
+    systemctl "$1" xyzos
+  elif [[ "$1" == start ]]; then
+    compose up --detach
+  else
+    compose "$1"
+  fi
+}
+
+command="$1"
+shift
+case "$command" in
+  status)
+    echo "XYZOS $VERSION，$([[ "$MODE" == docker ]] && echo '使用 Docker' || echo '直接安装')，目录 $DIR"
+    if state="$(maintain health-check 2>/dev/null)"; then
+      [[ "$state" == ok ]] && echo '运行中' || echo '运行中，等待首次设置'
+    else
+      echo '没有运行'
+      exit 3
+    fi
+    ;;
+  start|stop|restart) service "$command" ;;
+  logs)
+    if [[ "$MODE" == docker ]]; then compose logs --follow --tail 200; else journalctl --unit xyzos --lines 200 --follow; fi
+    ;;
+  login-entry|reset-password)
+    [[ "$(maintain health-check 2>/dev/null || true)" != 'waiting for setup' ]] || fail '还没有完成首次设置，请先打开网页创建管理员账号'
+    maintain "$command" "$@"
+    ;;
+  update)
+    script="$(mktemp)"
+    trap 'rm -f "$script"' EXIT
+    address="$RELEASES/latest/download/install.sh"
+    [[ -z "${1:-}" ]] || address="$RELEASES/download/v${1#v}/install.sh"
+    curl --fail --silent --show-error --location --output "$script" "$address" || fail '下载安装脚本失败'
+    bash "$script" --update --dir "$DIR"
+    ;;
+  docker)
+    [[ "$MODE" == native ]] || fail '使用 Docker 安装的版本请修改 compose.yml，见部署仓库的说明'
+    drop_in=/etc/systemd/system/xyzos.service.d/docker.conf
+    case "${1:-}" in
+      on)
+        getent group docker >/dev/null || fail '没有找到 docker 用户组，请先安装 Docker'
+        echo '开启后，XYZOS 可以管理本机的全部容器，相当于拥有这台服务器的 root 权限。'
+        read -r -p '确认开启？[y/N] ' answer </dev/tty || answer=''
+        [[ "$answer" == [yY] ]] || { echo '没有改动'; exit 0; }
+        mkdir -p "$(dirname "$drop_in")"
+        # The tool cache of local sandboxes is in /var/lib/sandbox-scheduler.
+        printf '[Service]\nSupplementaryGroups=docker\nStateDirectory=sandbox-scheduler\nStateDirectoryMode=0700\n' > "$drop_in"
+        sed -i 's/^LOCAL_DOCKER=.*/LOCAL_DOCKER=1/' "$DIR/xyzos.env"
+        ;;
+      off)
+        rm -f "$drop_in"
+        sed -i 's/^LOCAL_DOCKER=.*/LOCAL_DOCKER=0/' "$DIR/xyzos.env"
+        ;;
+      *) fail '用法：xyzosctl docker on|off' ;;
+    esac
+    systemctl daemon-reload
+    systemctl restart xyzos
+    echo '已生效'
+    ;;
+  uninstall)
+    echo "将停止并卸载 XYZOS。$DIR/data 中的账号、文件和密钥会保留。"
+    answer=y
+    [[ "${1:-}" == --yes ]] || read -r -p '确认卸载？[y/N] ' answer </dev/tty || answer=''
+    [[ "$answer" == [yY] ]] || { echo '没有改动'; exit 0; }
+    if [[ "$MODE" == docker ]]; then
+      compose down
+    else
+      systemctl disable --now xyzos
+      rm -f /etc/systemd/system/xyzos.service /etc/systemd/system/xyzos.service.d/docker.conf
+      rmdir /etc/systemd/system/xyzos.service.d 2>/dev/null || true
+      systemctl daemon-reload
+      rm -f "$DIR/xyzos" "$DIR/xyzos.previous"
+      rm -rf "$DIR/licenses"
+    fi
+    rm -f "$DIR/install.conf" /usr/local/bin/xyzosctl
+    echo "已卸载。确认不再需要数据后，可以手动删除 $DIR"
+    ;;
+  *) usage; exit 2 ;;
+esac

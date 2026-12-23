@@ -4,7 +4,7 @@
 
 XYZOS 是部署在自己服务器上的 AI 协作桌面。界面好看，团队和智能体在同一个桌面上聊天、排任务、交付成果，它也是前线部署工程师（FDE）的现场工作台。
 
-本仓库提供安装模板和面板安装包，不包含 XYZOS 源码。
+本仓库提供安装脚本、安装模板和面板安装包，不包含 XYZOS 源码。
 
 <!-- before-first-release -->
 > [!IMPORTANT]
@@ -18,12 +18,56 @@ XYZOS 是部署在自己服务器上的 AI 协作桌面。界面好看，团队�
 
 | 平台 | 安装包 | 状态 |
 | --- | --- | --- |
+| Linux 一键安装 | [install.sh](linux/install.sh) | 可选 Docker 或直接安装，每个版本发布前都经过安装检查 |
+| Windows | [windows](windows) | 不需要 Docker，每个版本发布前都经过安装检查 |
 | Docker Compose | [compose.yml](compose.yml) | 每个版本发布前都经过安装检查 |
 | 宝塔面板 | [外部应用](docs/baota.md) | 可以导入，未在面板上实测，未提交官方商店 |
 | 1Panel | [packages/1panel](packages/1panel) | 草案，未提交 |
 | 飞牛 fnOS | [packages/fnos](packages/fnos) | 草案，未提交 |
 
-镜像支持 `linux/amd64` 与 `linux/arm64`。各版本的更新内容见 [Releases](https://github.com/xyzphp/xyzos-deploy/releases)。
+Linux 支持 amd64 与 arm64，Windows 支持 64 位的 Windows 10、11 和 Windows Server 2019 以上版本。各版本的更新内容见 [Releases](https://github.com/xyzphp/xyzos-deploy/releases)。
+
+## Linux 一键安装
+
+```sh
+curl -fsSL https://github.com/xyzphp/xyzos-deploy/releases/latest/download/install.sh -o install.sh
+sudo bash install.sh
+```
+
+脚本会询问安装方式、端口和访问范围。服务器没有 Docker 时，可以直接安装为系统服务，也可以确认后由脚本安装 Docker。直接安装需要 systemd。
+
+安装后用 `xyzosctl` 管理：
+
+| 命令 | 作用 |
+| --- | --- |
+| `sudo xyzosctl status` | 查看运行状态和版本 |
+| `sudo xyzosctl logs` | 查看日志 |
+| `sudo xyzosctl login-entry` | 显示登录入口 |
+| `sudo xyzosctl reset-password` | 重置管理员密码 |
+| `sudo xyzosctl update` | 升级，之前先[备份](docs/backup-upgrade.md) |
+| `sudo xyzosctl uninstall` | 卸载程序，保留数据 |
+
+服务器连接 GitHub 较慢时，在其他电脑下载 [Releases](https://github.com/xyzphp/xyzos-deploy/releases) 中的 `install.sh` 和对应架构的程序包，上传后运行：
+
+```sh
+sudo bash install.sh --mode native --package xyzos-版本号-linux-amd64.tar.gz
+```
+
+`bash install.sh --help` 列出全部选项。
+
+## Windows 安装
+
+1. 在 [Releases](https://github.com/xyzphp/xyzos-deploy/releases) 下载 `xyzos-版本号-windows-amd64.zip` 并解压。
+2. 双击 `install.cmd`，选择谁可以使用和访问端口。
+3. 在打开的网页中创建管理员账号。
+
+XYZOS 会作为 Windows 服务在开机后自动运行。只想试用时，直接双击 `xyzos.exe`。程序暂时没有代码签名，Windows 可能提示「未知发布者」。
+
+## 不使用 Docker 的区别
+
+直接安装的版本默认不能在本机运行 Docker 应用、容器管理和云端智能体，其他功能相同。云端智能体可以运行在另一台有 Docker 的服务器上，在「系统设置 → AI → 沙箱设置」中添加。
+
+Linux 上可以运行 `sudo xyzosctl docker on` 使用本机 Docker，这相当于给 XYZOS 服务器的 root 权限。
 
 ## 使用 Docker Compose 安装
 
@@ -56,6 +100,8 @@ XYZOS 不接受 `http://公网IP:端口` 这种访问方式，避免密码在公
 
 ## 忘记密码或登录入口
 
+用 `install.sh` 安装时运行 `sudo xyzosctl reset-password` 和 `sudo xyzosctl login-entry`。使用 Compose 时：
+
 ```sh
 docker compose exec xyzos /xyzos-migrate reset-password
 docker compose exec xyzos /xyzos-migrate login-entry
@@ -79,4 +125,4 @@ docker compose exec xyzos /xyzos-migrate login-entry
 
 ---
 
-**English** · XYZOS is a beautiful AI desktop that runs on your own server. Teammates and agents chat, plan and deliver in one place, and forward deployed engineers (FDEs) use it as their on-site workbench. This repository holds the deployment templates and panel packages, not the XYZOS source code. The templates and documentation are MIT licensed. The XYZOS program, image, name and logo are not covered by that license.
+**English** · XYZOS is a beautiful AI desktop that runs on your own server. Teammates and agents chat, plan and deliver in one place, and forward deployed engineers (FDEs) use it as their on-site workbench. Install it with Docker, or directly as a service on Linux and Windows. This repository holds the installers, deployment templates and panel packages, not the XYZOS source code. The templates and documentation are MIT licensed. The XYZOS program, image, name and logo are not covered by that license.

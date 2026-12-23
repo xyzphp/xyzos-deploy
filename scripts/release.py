@@ -34,6 +34,7 @@ APPHUB = ROOT / "apphub/xyzos"
 # File and pattern; the group is the version.
 LINES = [
     (ROOT / ".env.example", rf"^XYZOS_VERSION=({VERSION})$"),
+    (ROOT / "linux/install.sh", rf"^VERSION=({VERSION})$"),
     (ROOT / "packages/baota/xyzos/xyzos/.env", rf"^VERSION=({VERSION})$"),
     (ROOT / "packages/fnos/app/docker/docker-compose.yaml", rf"^    image: {re.escape(IMAGE)}:({VERSION})$"),
 ]
@@ -184,7 +185,7 @@ def prepare(version, notes_file, today):
         readme.write_text(FIRST_RELEASE_NOTE.sub("", read(readme)), encoding="utf-8")
     if notes_file:
         intro = "> 预发布版本，用于试装，不建议用于正式环境。\n\n" if preview else ""
-        usage = f"\n\n镜像：`{IMAGE}:{version}`（`linux/amd64`、`linux/arm64`）。升级前先备份，见[备份与升级](https://github.com/xyzphp/xyzos-deploy/blob/v{version}/docs/backup-upgrade.md)。\n"
+        usage = f"\n\n镜像：`{IMAGE}:{version}`（`linux/amd64`、`linux/arm64`）。Linux 用 `install.sh` 一键安装，Windows 下载 `xyzos-{version}-windows-amd64.zip`。升级前先备份，见[备份与升级](https://github.com/xyzphp/xyzos-deploy/blob/v{version}/docs/backup-upgrade.md)。\n"
         pathlib.Path(notes_file).write_text(intro + notes + usage, encoding="utf-8")
     if check() != version:
         fail("the version was not applied everywhere")

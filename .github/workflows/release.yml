@@ -18,17 +18,74 @@ concurrency:
   group: release
   cancel-in-progress: false
 
+env:
+  IMAGE_REPOSITORY: ghcr.io/xyzphp/xyzos-deploy
+
 jobs:
+  # What servers install without Docker. The programs come from xyzphp/xyzos in an image
+  # that is never started.
+  native:
+    name: Pack and install without Docker
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      # actions/checkout v6.0.3, pinned to its verified immutable commit.
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+
+      - name: Pack the programs
+        run: |
+          set -euo pipefail
+          scripts/release.py prepare "$VERSION"
+          container="$(docker create --platform linux/amd64 "$IMAGE_REPOSITORY:$VERSION-native" none)"
+          mkdir "$RUNNER_TEMP/programs"
+          docker cp "$container:/" - | tar -x -C "$RUNNER_TEMP/programs"
+          docker rm "$container" >/dev/null
+          scripts/pack.py "$RUNNER_TEMP/programs" "$RUNNER_TEMP/packages"
+          [[ "$("$RUNNER_TEMP/programs/linux-amd64/xyzos" version)" == "$VERSION" ]]
+
+      - name: Install the Linux package as a service
+        run: sudo scripts/check-linux.sh "$RUNNER_TEMP/packages"
+
+      # actions/upload-artifact v7.0.1, pinned to its commit.
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: packages
+          path: ${{ runner.temp }}/packages
+          if-no-files-found: error
+          retention-days: 3
+
+  windows:
+    name: Install the Windows package
+    needs: native
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      # actions/download-artifact v8.0.1, pinned to its commit.
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: packages
+          path: ${{ runner.temp }}/packages
+      - name: Install it as a service
+        shell: pwsh
+        run: scripts/check-windows.ps1 (Get-Item "$env:RUNNER_TEMP/packages/xyzos-*-windows-amd64.zip").FullName
+
   release:
     name: Update the templates and publish the release
-    if: github.ref == 'refs/heads/main'
+    needs: [native, windows]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: write
     env:
       VERSION: ${{ inputs.version }}
-      IMAGE_REPOSITORY: ghcr.io/xyzphp/xyzos-deploy
     steps:
       # actions/checkout v6.0.3, pinned to its verified immutable commit.
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
@@ -65,6 +122,11 @@ jobs:
       - name: Install it like the README says
         run: scripts/check-install.sh
 
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: packages
+          path: ${{ runner.temp }}/packages
+
       # Local apps of 1Panel are unpacked into /opt/1panel/resource/apps/local. Baota
       # imports the other archive as an external app.
       - name: Pack the panel apps
@@ -95,6 +157,7 @@ jobs:
           auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push --atomic origin "${refs[@]}"
           gh release create "v$VERSION" "$RUNNER_TEMP/xyzos-1panel-$VERSION.tar.gz" "$RUNNER_TEMP/xyzos-baota-$VERSION.tar.gz" \
+            "$RUNNER_TEMP"/packages/* \
             --verify-tag --title "XYZOS $VERSION" --notes-file "$RUNNER_TEMP/notes.md" "${options[@]}"
           {
             echo "Published [XYZOS $VERSION](https://github.com/$GITHUB_REPOSITORY/releases/tag/v$VERSION)"

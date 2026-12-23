@@ -1,0 +1,42 @@
+[Unit]
+Description=XYZOS
+Documentation=https://github.com/xyzphp/xyzos-deploy
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=xyzos
+Group=xyzos
+WorkingDirectory=@DIR@
+# The program reads its settings from xyzos.env next to it.
+ExecStart=@DIR@/xyzos
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=60
+UMask=0077
+LimitNOFILE=65536
+
+# The service writes to its data directory and nowhere else.
+ProtectSystem=strict
+ReadWritePaths=@DIR@/data
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+NoNewPrivileges=true
+CapabilityBoundingSet=
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+LockPersonality=true
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

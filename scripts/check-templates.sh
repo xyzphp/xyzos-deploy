@@ -26,3 +26,7 @@ for name in main {install,upgrade,uninstall,config}_{init,callback}; do
 done
 python3 -c 'import json, sys; [json.load(open(name, encoding="utf-8")) for name in sys.argv[1:]]' \
   packages/fnos/wizard/* packages/fnos/config/* packages/fnos/app/ui/config
+installer="$(mktemp -d)"
+trap 'rm -rf "$installer"' EXIT
+python3 scripts/pack.py --installer "$installer"
+for script in linux/install.sh linux/xyzosctl "$installer/install.sh"; do bash -n "$script"; done
