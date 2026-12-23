@@ -48,14 +48,6 @@
             "unit": ""
         },
         {
-            "attr": "setup_code",
-            "name": "安装码",
-            "type": "password",
-            "default": "",
-            "suffix": "必填，首次打开网页时输入一次。至少 8 位，只用字母和数字",
-            "unit": ""
-        },
-        {
             "attr": "cpus",
             "name": "cpu核心数限制",
             "type": "number",
@@ -84,12 +76,6 @@
             "type": "port",
             "default": null,
             "desc": "端口"
-        },
-        {
-            "key": "setup_code",
-            "type": "password",
-            "default": null,
-            "desc": "安装码"
         },
         {
             "key": "app_path",

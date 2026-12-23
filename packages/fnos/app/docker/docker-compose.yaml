@@ -24,7 +24,9 @@ services:
       SECRET_FILE: /var/lib/xyzos/session.secret
       LOGIN_PATH_FILE: /var/lib/xyzos/login-path
       DATABASE_PATH: /var/lib/xyzos/accounts.sqlite
-      SETUP_CODE: ${wizard_setup_code:-}
+      SETUP_REMOTE: "true"
+      # The review rules of fnOS ask apps not to load others from elsewhere on their own.
+      DEFAULT_APP_STORE: "off"
       LOGIN_REDIRECT: "true"
       # The proxy of the host reaches the container through its gateway; people on the
       # network may open the port directly.

@@ -9,7 +9,6 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 port="${1:-12781}"
 dir="$(mktemp -d)"
 project="xyzos-check-$$"
-code="Check-$(od -An -N8 -tx1 /dev/urandom | tr -d ' \n')"
 password="Check-$(od -An -N12 -tx1 /dev/urandom | tr -d ' \n')"
 base="http://127.0.0.1:$port"
 
@@ -27,7 +26,7 @@ fail() {
 }
 
 cp "$root/compose.yml" "$dir/"
-sed -e "s/^SETUP_CODE=.*/SETUP_CODE=$code/" -e "s/^XYZOS_PORT=.*/XYZOS_PORT=$port/" "$root/.env.example" > "$dir/.env"
+sed -e "s/^XYZOS_PORT=.*/XYZOS_PORT=$port/" "$root/.env.example" > "$dir/.env"
 compose up --detach --quiet-pull
 
 health() { compose exec -T xyzos /xyzos-migrate health-check "$@" 2>/dev/null | tr -d '\r'; }
@@ -45,8 +44,8 @@ expect() {
 }
 
 wait_for 'waiting for setup'
-expect 401 'setup without the code' -H 'X-XYZOS-Setup: prefill' "$base/setup"
-expect 200 'the installation' -X POST -H 'X-XYZOS-Setup: submit' -H "X-XYZOS-Setup-Code: $code" -H "Origin: $base" \
+expect 200 'the setup page' -X POST -H 'X-XYZOS-Setup: prefill' -H "Origin: $base" "$base/setup"
+expect 200 'the installation' -X POST -H 'X-XYZOS-Setup: submit' -H "Origin: $base" \
   --data-urlencode admin_username=admin --data-urlencode "admin_password=$password" \
   --data-urlencode "admin_password_confirm=$password" --data entry_mode=random --data db_driver=sqlite "$base/setup"
 wait_for ok -ready

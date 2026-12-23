@@ -33,11 +33,11 @@ XYZOS 是部署在自己服务器上的 AI 协作桌面。界面好看，团队�
 git clone https://github.com/xyzphp/xyzos-deploy.git
 cd xyzos-deploy
 cp .env.example .env
-# 编辑 .env，填写 SETUP_CODE
+# 按需编辑 .env
 docker compose up -d
 ```
 
-然后打开访问地址，输入安装码，创建管理员账号，并保存页面显示的登录入口。没有填写 `SETUP_CODE` 时，安装页只在容器内部可用。
+启动后马上打开访问地址，创建管理员账号，并保存页面显示的登录入口。先完成的人会成为管理员。安装页只接受内网和反向代理的访问，拒绝从公网直接连接。
 
 默认以 root 用户运行，但去掉了全部能力，根文件系统只读。此时不要提前创建 `data` 目录，让 Docker 自动创建。要用普通用户运行时，先创建目录并设置所有者，再填写 `XYZOS_USER`：
 

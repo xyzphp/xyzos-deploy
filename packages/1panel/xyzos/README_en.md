@@ -4,7 +4,7 @@
 
 ## First visit
 
-Enter the setup code from the install parameters, then create the administrator account. For access over the internet, create a reverse proxy with HTTPS under Websites first and open its domain. Setup refuses `http://public-ip:port`.
+Open the app right after installing it and create the administrator account. Whoever finishes first becomes the administrator. For access over the internet, create a reverse proxy with HTTPS under Websites first and open its domain. Setup refuses `http://public-ip:port`.
 
 ## Features
 

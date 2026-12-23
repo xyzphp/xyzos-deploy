@@ -11,14 +11,14 @@ check() {
 }
 
 version="$(python3 scripts/release.py check)"
-check compose.yml XYZOS_VERSION="$version" SETUP_CODE=example-code
+check compose.yml XYZOS_VERSION="$version"
 check "packages/1panel/xyzos/$version/docker-compose.yml" \
-  CONTAINER_NAME=xyzos PANEL_APP_PORT_HTTP=12781 SETUP_CODE=example-code
+  CONTAINER_NAME=xyzos PANEL_APP_PORT_HTTP=12781
 # The other values come from the .env next to it.
-check packages/baota/xyzos/xyzos/docker-compose.yml SETUP_CODE=example-code
-check "apphub/xyzos/$version/docker-compose.yml" SETUP_CODE=example-code
+check packages/baota/xyzos/xyzos/docker-compose.yml
+check "apphub/xyzos/$version/docker-compose.yml"
 check packages/fnos/app/docker/docker-compose.yaml \
-  TRIM_UID=1000 TRIM_GID=1000 TRIM_SERVICE_PORT=12781 TRIM_PKGVAR=/tmp/xyzos wizard_setup_code=example-code
+  TRIM_UID=1000 TRIM_GID=1000 TRIM_SERVICE_PORT=12781 TRIM_PKGVAR=/tmp/xyzos
 # fnpack refuses to pack without all of them.
 for name in main {install,upgrade,uninstall,config}_{init,callback}; do
   [[ -x "packages/fnos/cmd/$name" ]] || { echo "missing: packages/fnos/cmd/$name" >&2; exit 1; }

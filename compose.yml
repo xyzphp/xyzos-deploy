@@ -27,8 +27,8 @@ services:
       SECRET_FILE: /var/lib/xyzos/session.secret
       LOGIN_PATH_FILE: /var/lib/xyzos/login-path
       DATABASE_PATH: /var/lib/xyzos/accounts.sqlite
-      # Asked once by the setup page, so that nobody else can finish the installation.
-      SETUP_CODE: ${SETUP_CODE:-}
+      # The setup page opens for this network and for the proxy, not for direct visitors from the internet.
+      SETUP_REMOTE: "true"
       # "true" sends visitors to the login page instead of keeping its address private.
       LOGIN_REDIRECT: ${LOGIN_REDIRECT:-false}
       # The proxy of the host reaches the container through its gateway; people on the

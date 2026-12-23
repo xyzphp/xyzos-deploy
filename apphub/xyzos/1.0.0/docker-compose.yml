@@ -25,7 +25,7 @@ services:
       SECRET_FILE: /var/lib/xyzos/session.secret
       LOGIN_PATH_FILE: /var/lib/xyzos/login-path
       DATABASE_PATH: /var/lib/xyzos/accounts.sqlite
-      SETUP_CODE: ${SETUP_CODE}
+      SETUP_REMOTE: "true"
       LOGIN_REDIRECT: "true"
       # The proxy of the host reaches the container through its gateway; people on the
       # network may open the port directly.
