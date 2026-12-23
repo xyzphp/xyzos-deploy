@@ -9,3 +9,22 @@
 | [fnos](fnos) | 飞牛 fnOS 打包工程 | 镜像发布，在真机上确认容器用户、数据目录权限和卸载时的数据处理，再签名打包 |
 
 修改参数时三个目录需要同步。飞牛签名用的私钥、CSR 和证书不能放进仓库。
+
+## 发布新版本
+
+版本号由脚本统一修改，不要手动逐个改。
+
+1. 在 [CHANGELOG.md](../CHANGELOG.md) 的「未发布」中写好这个版本的变化，它会成为 Release 说明。
+2. 等 `ghcr.io/xyzphp/xyzos-deploy:<版本号>` 发布并能公开拉取。
+3. 在 Actions 中运行 **Release**，填写同一个版本号。它核对镜像，修改所有模板的版本号，用 `compose.yml` 实际安装一遍，然后打标签并生成 Release。
+4. 向宝塔和 1Panel 仓库提交更新。飞牛安装包在本机签名后，在开发者中心提交。
+
+`1.0.0-rc.1` 这样的预发布版本只有标签和 Release，不修改 `main`。只适用于新镜像的模板改动，要和对应版本一起合并，否则 `main` 上的模板会和已发布的镜像不匹配。
+
+本地可以先检查：
+
+```sh
+scripts/release.py check       # 所有模板的版本号一致
+scripts/check-templates.sh     # Compose 能读取每个模板
+scripts/check-install.sh       # 实际安装 .env.example 中的版本
+```

@@ -1,0 +1,97 @@
+name: Release
+
+# Step two of a release. The image comes first: xyzphp/xyzos builds, checks and pushes it.
+# This workflow then points every template at it and publishes the GitHub Release. It runs
+# only when somebody starts it by hand, see packages/README.md.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version of the published image, such as 1.0.0 or 1.0.0-rc.1
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Update the templates and publish the release
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ inputs.version }}
+      IMAGE_REPOSITORY: ghcr.io/xyzphp/xyzos-deploy
+    steps:
+      # actions/checkout v6.0.3, pinned to its verified immutable commit.
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+
+      - name: Refuse a version that is taken
+        run: |
+          set -euo pipefail
+          if [[ -n "$(git ls-remote --tags origin "refs/tags/v$VERSION")" ]]; then
+            echo "::error::v$VERSION exists already. Choose a new version, or finish its release by hand." >&2
+            exit 2
+          fi
+
+      - name: Switch the templates to the version
+        run: |
+          set -euo pipefail
+          scripts/release.py prepare "$VERSION" --notes "$RUNNER_TEMP/notes.md"
+          scripts/check-templates.sh
+          git diff --stat
+
+      # Nobody is logged in here, so this sees what a server of a user sees.
+      - name: Check that anybody can pull the image
+        run: |
+          set -euo pipefail
+          platforms="$(docker buildx imagetools inspect --format '{{range .Manifest.Manifests}}{{.Platform.OS}}/{{.Platform.Architecture}} {{end}}' "$IMAGE_REPOSITORY:$VERSION")" || {
+            echo "::error::$IMAGE_REPOSITORY:$VERSION cannot be pulled without signing in. Publish it from xyzphp/xyzos and make the package public." >&2
+            exit 1
+          }
+          for platform in linux/amd64 linux/arm64; do
+            [[ " $platforms" == *" $platform "* ]] || { echo "::error::$platform is missing." >&2; exit 1; }
+          done
+
+      - name: Install it like the README says
+        run: scripts/check-install.sh
+
+      # Local apps of 1Panel are unpacked into /opt/1panel/resource/apps/local.
+      - name: Pack the 1Panel app
+        run: tar -C packages/1panel -czf "$RUNNER_TEMP/xyzos-1panel-$VERSION.tar.gz" xyzos
+
+      - name: Commit, tag and publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --all
+          git diff --cached --quiet || git commit --quiet --message "Release $VERSION"
+          git tag "v$VERSION"
+          refs=("refs/tags/v$VERSION")
+          options=(--prerelease)
+          # A preview is only tagged. A stable version becomes what main offers.
+          if [[ "$VERSION" != *-* ]]; then
+            refs+=(HEAD:refs/heads/main)
+            options=(--latest)
+          fi
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push --atomic origin "${refs[@]}"
+          gh release create "v$VERSION" "$RUNNER_TEMP/xyzos-1panel-$VERSION.tar.gz" \
+            --verify-tag --title "XYZOS $VERSION" --notes-file "$RUNNER_TEMP/notes.md" "${options[@]}"
+          {
+            echo "Published [XYZOS $VERSION](https://github.com/$GITHUB_REPOSITORY/releases/tag/v$VERSION)"
+            echo
+            echo 'Still to do by hand: the pull requests for Baota and 1Panel, and the signed fnOS package.'
+          } >> "$GITHUB_STEP_SUMMARY"

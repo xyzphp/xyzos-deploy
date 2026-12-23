@@ -6,23 +6,28 @@ XYZOS 是部署在自己服务器上的浏览器桌面。在一个桌面上管�
 
 本仓库提供安装模板和面板安装包，不包含 XYZOS 源码。
 
+<!-- before-first-release -->
 > [!IMPORTANT]
 > **首个公开版本还在准备中。** 模板引用的镜像尚未发布，目前不能安装，参数在发布前可能调整。发布后会在 [Releases](https://github.com/xyzphp/xyzos-deploy/releases) 公布。
+>
+> The first public image has not been released yet, so the templates cannot be installed today.
+
+<!-- /before-first-release -->
 
 ## 支持的平台
 
 | 平台 | 安装包 | 状态 |
 | --- | --- | --- |
-| Docker Compose | [compose.yml](compose.yml) | 草案 |
+| Docker Compose | [compose.yml](compose.yml) | 每个版本发布前都经过安装检查 |
 | 宝塔面板 | [packages/baota](packages/baota) | 草案，未提交 |
 | 1Panel | [packages/1panel](packages/1panel) | 草案，未提交 |
 | 飞牛 fnOS | [packages/fnos](packages/fnos) | 草案，未提交 |
 
-计划支持 `linux/amd64` 与 `linux/arm64`。
+镜像支持 `linux/amd64` 与 `linux/arm64`。各版本的更新内容见 [Releases](https://github.com/xyzphp/xyzos-deploy/releases)。
 
 ## 使用 Docker Compose 安装
 
-发布后按以下步骤安装，需要 Docker Engine 与 Compose 插件。
+需要 Docker Engine 与 Compose 插件。`main` 分支始终对应最新的正式版本。
 
 ```sh
 git clone https://github.com/xyzphp/xyzos-deploy.git
@@ -74,4 +79,4 @@ docker compose exec xyzos /xyzos-migrate login-entry
 
 ---
 
-**English** · XYZOS is a self-hosted browser desktop for files, projects, chat and AI agents. This repository holds the deployment templates and panel packages, not the XYZOS source code. The first public image has not been released yet, so the templates cannot be installed today. The templates and documentation are MIT licensed. The XYZOS program, image, name and logo are not covered by that license.
+**English** · XYZOS is a self-hosted browser desktop for files, projects, chat and AI agents. This repository holds the deployment templates and panel packages, not the XYZOS source code. The templates and documentation are MIT licensed. The XYZOS program, image, name and logo are not covered by that license.

@@ -6,10 +6,8 @@
     "appTypeCN": "实用工具",
     "appversion": [
         {
-            "m_version": "1",
-            "s_version": [
-                "0.0"
-            ]
+            "m_version": "1.0.0",
+            "s_version": []
         }
     ],
     "appdesc": "部署在自己服务器上的浏览器桌面，管理文件、项目、聊天和 AI 智能体。",
