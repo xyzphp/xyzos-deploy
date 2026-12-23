@@ -41,10 +41,13 @@ $bytes = [byte[]]::new(12)
 $password = 'Check-' + [Convert]::ToBase64String($bytes)
 Assert ((Send 'submit' @{ admin_username = 'admin'; admin_password = $password; admin_password_confirm = $password; entry_mode = 'random'; db_driver = 'sqlite' }) -eq 200) 'the installation'
 Wait-State 'ok'
-$page = Invoke-WebRequest -Uri ($base + (& $program login-entry)) -Headers @{ Accept = 'text/html' } -UseBasicParsing
+$address = $base + (& $program login-entry)
+$page = Invoke-WebRequest -Uri $address -Headers @{ Accept = 'text/html' } -UseBasicParsing
 Assert ($page.StatusCode -eq 200) 'the login page'
-$script = [regex]::Match($page.Content, 'src="([^"]+\.js)"').Groups[1].Value
-Assert ((Invoke-WebRequest -Uri ($base + $script) -UseBasicParsing).Headers['Content-Type'] -like 'text/javascript*') 'the type of the scripts'
+$source = [regex]::Match($page.Content, 'src="([^"]+\.js)"').Groups[1].Value
+Assert ($source -ne '') 'the login page has no script'
+$script = Invoke-WebRequest -Uri ([Uri]::new([Uri]$address, $source)) -UseBasicParsing
+Assert ("$($script.Headers['Content-Type'])".StartsWith('text/javascript')) 'the type of the scripts'
 & $program reset-password | Out-Null
 Assert ($LASTEXITCODE -eq 0) 'the password could not be reset'
 
