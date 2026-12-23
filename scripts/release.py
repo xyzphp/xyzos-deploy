@@ -36,8 +36,8 @@ LINES = [
     (ROOT / ".env.example", rf"^XYZOS_VERSION=({VERSION})$"),
     (ROOT / "packages/baota/xyzos/xyzos/.env", rf"^VERSION=({VERSION})$"),
     (ROOT / "packages/fnos/app/docker/docker-compose.yaml", rf"^    image: {re.escape(IMAGE)}:({VERSION})$"),
-    (ROOT / "packages/fnos/manifest", rf"^version=({VERSION})$"),
 ]
+FNOS = ROOT / "packages/fnos/manifest"
 
 
 def fail(message):
@@ -109,11 +109,23 @@ def sync(version):
         path.write_bytes(content)
 
 
+def fnos_version(version):
+    """fnpack takes numbers only. A preview gets one below every stable version, so
+    that a stable version can be installed over it."""
+    if "-" not in version:
+        return version
+    number = re.search(r"[0-9]+$", version)
+    return f"0.0.{number[0] if number else 0}"
+
+
 def same_version():
     found = versions()
     if len(set(found.values())) != 1:
         fail("the templates name different versions:\n" + "\n".join(f"  {name}: {version}" for name, version in found.items()))
-    return next(iter(found.values()))
+    version = next(iter(found.values()))
+    if re.findall(r"^version=(.*)$", read(FNOS), re.M) != [fnos_version(version)]:
+        fail(f"{FNOS.relative_to(ROOT)} must have version={fnos_version(version)}")
+    return version
 
 
 def check():
@@ -159,11 +171,12 @@ def prepare(version, notes_file, today):
     BAOTA.write_text(json.dumps(app, ensure_ascii=False, indent=4) + "\n", encoding="utf-8")
     # fnOS shows one line.
     points = " ".join(line[2:].strip() for line in notes.splitlines() if line.startswith("- "))
-    manifest = ROOT / "packages/fnos/manifest"
-    text, count = re.subn(r"^changelog=.*$", lambda _: f"changelog={points}", read(manifest), flags=re.M)
-    if count != 1:
-        fail("packages/fnos/manifest must have one changelog line")
-    manifest.write_text(text, encoding="utf-8")
+    text = read(FNOS)
+    for key, value in (("version", fnos_version(version)), ("changelog", f"{version}：{points}" if preview else points)):
+        text, count = re.subn(rf"^{key}=.*$", lambda _: f"{key}={value}", text, flags=re.M)
+        if count != 1:
+            fail(f"{FNOS.relative_to(ROOT)} must have one {key} line")
+    FNOS.write_text(text, encoding="utf-8")
     sync(version)
 
     if not preview:

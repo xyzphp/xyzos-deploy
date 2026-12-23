@@ -19,6 +19,10 @@ check packages/baota/xyzos/xyzos/docker-compose.yml SETUP_CODE=example-code
 check "apphub/xyzos/$version/docker-compose.yml" SETUP_CODE=example-code
 check packages/fnos/app/docker/docker-compose.yaml \
   TRIM_UID=1000 TRIM_GID=1000 TRIM_SERVICE_PORT=12781 TRIM_PKGVAR=/tmp/xyzos wizard_setup_code=example-code
-for script in packages/fnos/cmd/*; do bash -n "$script"; done
+# fnpack refuses to pack without all of them.
+for name in main {install,upgrade,uninstall,config}_{init,callback}; do
+  [[ -x "packages/fnos/cmd/$name" ]] || { echo "missing: packages/fnos/cmd/$name" >&2; exit 1; }
+  bash -n "packages/fnos/cmd/$name"
+done
 python3 -c 'import json, sys; [json.load(open(name, encoding="utf-8")) for name in sys.argv[1:]]' \
   packages/fnos/wizard/* packages/fnos/config/* packages/fnos/app/ui/config

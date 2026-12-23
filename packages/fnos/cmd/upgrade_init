@@ -1,0 +1,3 @@
+#!/bin/bash
+# fnpack requires this file. XYZOS has nothing to do here.
+exit 0
