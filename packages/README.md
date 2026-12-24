@@ -24,7 +24,8 @@
 1. 在 [CHANGELOG.md](../CHANGELOG.md) 的「未发布」中写好这个版本的变化，它会成为 Release 说明。
 2. 等 `ghcr.io/xyzphp/xyzos-deploy:<版本号>` 和 `<版本号>-native` 发布并能公开拉取。后者只存放免 Docker 的程序。
 3. 在 Actions 中运行 **Release**，填写同一个版本号。它核对镜像，修改所有模板的版本号，用 `compose.yml` 实际安装一遍，在 Linux 和 Windows 上各直接安装、升级并卸载一遍，然后打标签并生成 Release。
-4. 向宝塔和 1Panel 仓库提交更新。飞牛安装包在本机签名后，在开发者中心提交。
+4. 把同版本的桌面客户端加进这个 Release，再推送 `client/update.json`，已安装的客户端才会提醒更新。
+5. 向宝塔和 1Panel 仓库提交更新。飞牛安装包在本机签名后，在开发者中心提交。
 
 `1.0.0-rc.1` 这样的预发布版本只有标签和 Release，不修改 `main`。只适用于新镜像的模板改动，要和对应版本一起合并，否则 `main` 上的模板会和已发布的镜像不匹配。
 
