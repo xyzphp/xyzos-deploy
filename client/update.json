@@ -1,0 +1,24 @@
+{
+  "version": "1.0.0-rc.3",
+  "notes": {
+    "zh": "- 客户端和服务器从这一版起使用同一个版本号，一起发布。\n- 搜索和链接在客户端内打开：桌面上会出现一个浏览窗口，支持多个标签页，可以移动、收起或铺满。也可以在设置中改回系统浏览器。\n- Windows 上最大化时占满整个屏幕，不再同时出现两条任务栏。鼠标停在屏幕顶部右侧可以最小化或退出全屏，也可以按 F11。\n- Windows 样式的顶栏有了更明显的液态玻璃效果，控制中心等面板背后的画面正常模糊，各处文字更清楚。\n- 没有设置头像时显示动物头像，聊天可以发表情。\n- 新增四款内置字体，也可以上传自己的字体。\n- 「关于本机」分开显示客户端版本和服务版本。",
+    "en": "- The app and the server now share one version number and are released together.\n- Searches and links open inside the app, in a panel with tabs that you can move, collapse or let fill the window. Settings can switch back to the system browser.\n- On Windows, maximizing fills the whole screen. Rest the pointer at the top right to minimize or leave full screen, or press F11.\n- Clearer liquid glass in the top bar of the Windows style, blurred panels and crisper text.\n- Animal avatars for accounts without a picture, and stickers in chat.\n- Four built-in fonts, or upload your own.\n- About shows the versions of the app and the server separately."
+  },
+  "files": {
+    "win32-x64": {
+      "name": "XYZOS-1.0.0-rc.3-windows-x64-setup.exe",
+      "size": 147861957,
+      "sha256": "6b7c0b45a72bcb0c7091c1f430a8f1ee5b29b85989d10ebe972d26156fd10e49"
+    },
+    "darwin-x64": {
+      "name": "XYZOS-1.0.0-rc.3-macos-x64.dmg",
+      "size": 136655891,
+      "sha256": "095096c1de9b503c9ce737df55422991183d568236a9d92dd6ad813e2ec59cf1"
+    },
+    "darwin-arm64": {
+      "name": "XYZOS-1.0.0-rc.3-macos-arm64.dmg",
+      "size": 124456499,
+      "sha256": "fd2a7c8851f448cc4216d32f3c1742441c3d22cd86707e572edf102145d76160"
+    }
+  }
+}

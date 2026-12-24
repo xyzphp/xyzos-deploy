@@ -1,24 +1,24 @@
 {
-  "version": "0.3.0",
+  "version": "0.3.1",
   "notes": {
-    "zh": "首个公开的试用版，支持 Windows 和 macOS。\n\n- 可以在本机使用，也可以连接已有的服务器，随时切换。\n- 关闭窗口后继续运行，浏览器也能访问。本地服务可以随时暂停和启动。\n- 新消息用系统通知提醒，可以设置开机启动和访问端口。\n- 有新版本时提醒，Windows 可以一键更新。",
-    "en": "The first public trial, for Windows and macOS.\n\n- Use it on this computer or connect to an existing server, and switch at any time.\n- It keeps running after you close the window, and your browser works too. Pause and start the local service as you like.\n- System notifications for new messages, opening at login, and a port of your choice.\n- It tells you about new versions. On Windows it installs them for you."
+    "zh": "- 客户端和服务器从这一版起使用同一个版本号，一起发布。\n- 搜索和链接在客户端内打开：桌面上会出现一个浏览窗口，支持多个标签页，可以移动、收起或铺满。也可以在设置中改回系统浏览器。\n- Windows 上最大化时占满整个屏幕，不再同时出现两条任务栏。鼠标停在屏幕顶部右侧可以最小化或退出全屏，也可以按 F11。\n- Windows 样式的顶栏有了更明显的液态玻璃效果，控制中心等面板背后的画面正常模糊，各处文字更清楚。\n- 没有设置头像时显示动物头像，聊天可以发表情。\n- 新增四款内置字体，也可以上传自己的字体。\n- 「关于本机」分开显示客户端版本和服务版本。",
+    "en": "- The app and the server now share one version number and are released together.\n- Searches and links open inside the app, in a panel with tabs that you can move, collapse or let fill the window. Settings can switch back to the system browser.\n- On Windows, maximizing fills the whole screen. Rest the pointer at the top right to minimize or leave full screen, or press F11.\n- Clearer liquid glass in the top bar of the Windows style, blurred panels and crisper text.\n- Animal avatars for accounts without a picture, and stickers in chat.\n- Four built-in fonts, or upload your own.\n- About shows the versions of the app and the server separately."
   },
   "files": {
     "win32-x64": {
-      "name": "XYZOS-0.3.0-windows-x64-setup.exe",
-      "size": 134907633,
-      "sha256": "0c63d9abaf11c33d1eabab01b512a789faff304f86ab0b156af3a8b82d88b363"
+      "name": "XYZOS-1.0.0-rc.3-windows-x64-setup.exe",
+      "size": 147861957,
+      "sha256": "6b7c0b45a72bcb0c7091c1f430a8f1ee5b29b85989d10ebe972d26156fd10e49"
     },
     "darwin-x64": {
-      "name": "XYZOS-0.3.0-macos-x64.dmg",
-      "size": 123795786,
-      "sha256": "96307166775ebc74ef23f2a05b9567e8b9dbb4e355dbbc142f4a853a344e00df"
+      "name": "XYZOS-1.0.0-rc.3-macos-x64.dmg",
+      "size": 136655891,
+      "sha256": "095096c1de9b503c9ce737df55422991183d568236a9d92dd6ad813e2ec59cf1"
     },
     "darwin-arm64": {
-      "name": "XYZOS-0.3.0-macos-arm64.dmg",
-      "size": 111525116,
-      "sha256": "4410b126ec307364c4e4b17ff4400e8409c235c5ef8c3db1499574d798901a33"
+      "name": "XYZOS-1.0.0-rc.3-macos-arm64.dmg",
+      "size": 124456499,
+      "sha256": "fd2a7c8851f448cc4216d32f3c1742441c3d22cd86707e572edf102145d76160"
     }
   }
 }

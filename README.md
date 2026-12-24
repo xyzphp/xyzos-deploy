@@ -8,24 +8,24 @@ XYZOS 是部署在自己服务器上的协作桌面。同事和多个 AI 智能�
 
 <!-- before-first-release -->
 > [!IMPORTANT]
-> **服务器版目前是预发布版 `1.0.0-rc.2`，适合试用，不建议用于正式环境。** 下文的一键安装命令、升级命令和 `main` 分支的模板，要等首个正式版本发布后才能使用。现在请这样安装：
+> **服务器版目前是预发布版 `1.0.0-rc.3`，适合试用，不建议用于正式环境。** 下文的一键安装命令、升级命令和 `main` 分支的模板，要等首个正式版本发布后才能使用。现在请这样安装：
 >
 > **Linux**
 >
 > ```sh
-> curl -fsSL https://github.com/xyzphp/xyzos-deploy/releases/download/v1.0.0-rc.2/install.sh -o install.sh
+> curl -fsSL https://github.com/xyzphp/xyzos-deploy/releases/download/v1.0.0-rc.3/install.sh -o install.sh
 > sudo bash install.sh
 > ```
 >
 > **Docker Compose**：克隆时指定版本，其余步骤与[下文](#使用-docker-compose-安装)相同。
 >
 > ```sh
-> git clone --branch v1.0.0-rc.2 https://github.com/xyzphp/xyzos-deploy.git
+> git clone --branch v1.0.0-rc.3 https://github.com/xyzphp/xyzos-deploy.git
 > ```
 >
-> **Windows、宝塔和 1Panel**：在 [1.0.0-rc.2](https://github.com/xyzphp/xyzos-deploy/releases/tag/v1.0.0-rc.2) 下载对应的安装包。
+> **Windows、宝塔和 1Panel**：在 [1.0.0-rc.3](https://github.com/xyzphp/xyzos-deploy/releases/tag/v1.0.0-rc.3) 下载对应的安装包，桌面客户端也在同一页。
 >
-> The server is available as the preview `1.0.0-rc.2`, for trials only. Use the commands above: the ones below work once the first stable version is released.
+> The server is available as the preview `1.0.0-rc.3`, for trials only. Use the commands above: the ones below work once the first stable version is released.
 
 <!-- /before-first-release -->
 
@@ -81,7 +81,7 @@ XYZOS 会作为 Windows 服务在开机后自动运行。只想试用时，直�
 
 ## 桌面客户端（试用版）
 
-用独立窗口打开 XYZOS，可以直接在自己的电脑上运行，也可以连接已经部署好的服务器。在 [Releases](https://github.com/xyzphp/xyzos-deploy/releases) 中找到最新的「XYZOS 桌面客户端」，按系统下载：
+用独立窗口打开 XYZOS，可以直接在自己的电脑上运行，也可以连接已经部署好的服务器。客户端和服务器使用同一个版本号，安装包放在 [Releases](https://github.com/xyzphp/xyzos-deploy/releases) 的同一页，按系统下载：
 
 | 系统 | 文件 |
 | --- | --- |
@@ -91,7 +91,7 @@ XYZOS 会作为 Windows 服务在开机后自动运行。只想试用时，直�
 
 - 首次打开时选择「本地用」或「联机用」。联机用时填写管理员提供的完整登录地址。
 - 安装包还没有代码签名。Windows 提示「已保护你的电脑」时，点「更多信息 → 仍要运行」。macOS 第一次打开时，到「系统设置 → 隐私与安全性」点「仍要打开」。
-- 有新版本时客户端会提醒，Windows 可以一键更新。[`client/latest.json`](client/latest.json) 是它读取的版本信息。
+- 有新版本时客户端会提醒，Windows 可以一键更新。[`client/update.json`](client/update.json) 是它读取的版本信息，`client/latest.json` 只供 0.3.0 更新到新版使用。
 
 ## 不使用 Docker 的区别
 

@@ -6,7 +6,7 @@
 
 打开「Docker → 应用商店 → 更多 → 外部应用」，点击「导入应用」，选择一种方式：
 
-- **Git 仓库**：地址填 `https://github.com/xyzphp/xyzos-deploy.git`，分支填 `main`。试用预发布版本时，分支处填版本标签，例如 `v1.0.0-rc.2`。
+- **Git 仓库**：地址填 `https://github.com/xyzphp/xyzos-deploy.git`，分支填 `main`。试用预发布版本时，分支处填版本标签，例如 `v1.0.0-rc.3`。
 - **从文件导入**：服务器访问 GitHub 较慢时，从 [Releases](https://github.com/xyzphp/xyzos-deploy/releases) 下载 `xyzos-baota-版本号.tar.gz` 再上传。不要上传 GitHub 自动生成的源码压缩包，面板无法识别它的目录。
 
 ## 安装
