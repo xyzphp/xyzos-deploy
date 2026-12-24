@@ -1,0 +1,24 @@
+{
+  "version": "0.3.0",
+  "notes": {
+    "zh": "首个公开的试用版，支持 Windows 和 macOS。\n\n- 可以在本机使用，也可以连接已有的服务器，随时切换。\n- 关闭窗口后继续运行，浏览器也能访问。本地服务可以随时暂停和启动。\n- 新消息用系统通知提醒，可以设置开机启动和访问端口。\n- 有新版本时提醒，Windows 可以一键更新。",
+    "en": "The first public trial, for Windows and macOS.\n\n- Use it on this computer or connect to an existing server, and switch at any time.\n- It keeps running after you close the window, and your browser works too. Pause and start the local service as you like.\n- System notifications for new messages, opening at login, and a port of your choice.\n- It tells you about new versions. On Windows it installs them for you."
+  },
+  "files": {
+    "win32-x64": {
+      "name": "XYZOS-0.3.0-windows-x64-setup.exe",
+      "size": 134907633,
+      "sha256": "0c63d9abaf11c33d1eabab01b512a789faff304f86ab0b156af3a8b82d88b363"
+    },
+    "darwin-x64": {
+      "name": "XYZOS-0.3.0-macos-x64.dmg",
+      "size": 123795786,
+      "sha256": "96307166775ebc74ef23f2a05b9567e8b9dbb4e355dbbc142f4a853a344e00df"
+    },
+    "darwin-arm64": {
+      "name": "XYZOS-0.3.0-macos-arm64.dmg",
+      "size": 111525116,
+      "sha256": "4410b126ec307364c4e4b17ff4400e8409c235c5ef8c3db1499574d798901a33"
+    }
+  }
+}

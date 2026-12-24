@@ -2,6 +2,7 @@
 
 ## 未发布
 
+- Windows 和 macOS 桌面客户端试用版，可以在本机使用，也可以连接服务器。
 - 首个公开版本，可用 Docker Compose 安装，附带宝塔、1Panel 和飞牛 fnOS 安装包。
 - Linux 可用 `install.sh` 一键安装，选择 Docker 或直接安装为系统服务。
 - Windows 可安装为系统服务，也可以双击直接运行，不需要 Docker。

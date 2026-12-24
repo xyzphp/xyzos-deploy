@@ -20,6 +20,7 @@ XYZOS 是部署在自己服务器上的协作桌面。同事和多个 AI 智能�
 | --- | --- | --- |
 | Linux 一键安装 | [install.sh](linux/install.sh) | 可选 Docker 或直接安装，每个版本发布前都经过安装检查 |
 | Windows | [windows](windows) | 不需要 Docker，每个版本发布前都经过安装检查 |
+| Windows、macOS 桌面客户端 | [Releases](https://github.com/xyzphp/xyzos-deploy/releases) | 试用版，可以在本机使用，也可以连接服务器 |
 | Docker Compose | [compose.yml](compose.yml) | 每个版本发布前都经过安装检查 |
 | 宝塔面板 | [外部应用](docs/baota.md) | 可以导入，未在面板上实测，未提交官方商店 |
 | 1Panel | [packages/1panel](packages/1panel) | 草案，未提交 |
@@ -62,6 +63,20 @@ sudo bash install.sh --mode native --package xyzos-版本号-linux-amd64.tar.gz
 3. 在打开的网页中创建管理员账号。
 
 XYZOS 会作为 Windows 服务在开机后自动运行。只想试用时，直接双击 `xyzos.exe`。程序暂时没有代码签名，Windows 可能提示「未知发布者」。
+
+## 桌面客户端（试用版）
+
+用独立窗口打开 XYZOS，可以直接在自己的电脑上运行，也可以连接已经部署好的服务器。在 [Releases](https://github.com/xyzphp/xyzos-deploy/releases) 中找到最新的「XYZOS 桌面客户端」，按系统下载：
+
+| 系统 | 文件 |
+| --- | --- |
+| 64 位 Windows 10、11 | `XYZOS-版本号-windows-x64-setup.exe` |
+| macOS（Apple 芯片） | `XYZOS-版本号-macos-arm64.dmg` |
+| macOS（Intel） | `XYZOS-版本号-macos-x64.dmg` |
+
+- 首次打开时选择「本地用」或「联机用」。联机用时填写管理员提供的完整登录地址。
+- 安装包还没有代码签名。Windows 提示「已保护你的电脑」时，点「更多信息 → 仍要运行」。macOS 第一次打开时，到「系统设置 → 隐私与安全性」点「仍要打开」。
+- 有新版本时客户端会提醒，Windows 可以一键更新。[`client/latest.json`](client/latest.json) 是它读取的版本信息。
 
 ## 不使用 Docker 的区别
 
