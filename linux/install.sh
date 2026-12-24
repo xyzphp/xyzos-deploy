@@ -8,7 +8,7 @@
 # unless --install-docker is given. `bash install.sh --help` lists the options.
 set -euo pipefail
 
-VERSION=1.0.0
+VERSION=1.0.0-rc.3
 IMAGE=ghcr.io/xyzphp/xyzos-deploy
 RELEASES=https://github.com/xyzphp/xyzos-deploy/releases/download
 

@@ -6,17 +6,15 @@
     "appTypeCN": "实用工具",
     "appversion": [
         {
-            "m_version": "1",
-            "s_version": [
-                "0.0"
-            ]
+            "m_version": "1.0.0-rc.3",
+            "s_version": []
         }
     ],
     "appdesc": "团队和 AI 智能体共用的好看桌面，部署在自己的服务器上，管理项目、聊天和文件。",
     "appstatus": 1,
     "home": "https://github.com/xyzphp/xyzos-deploy",
     "help": "https://github.com/xyzphp/xyzos-deploy#readme",
-    "updateat": 0,
+    "updateat": 1798134774,
     "reuse": true,
     "cpu": 0,
     "mem": 0,

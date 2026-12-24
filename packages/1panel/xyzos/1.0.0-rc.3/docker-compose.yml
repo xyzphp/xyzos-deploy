@@ -1,6 +1,6 @@
 services:
   xyzos:
-    image: ghcr.io/xyzphp/xyzos-deploy:1.0.0
+    image: ghcr.io/xyzphp/xyzos-deploy:1.0.0-rc.3
     container_name: ${CONTAINER_NAME}
     restart: always
     init: true
