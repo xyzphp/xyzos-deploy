@@ -4,13 +4,28 @@
 
 XYZOS 是部署在自己服务器上的协作桌面。同事和多个 AI 智能体在群里派活，在看板上跟进，一起把项目做完。界面好看，也是前线部署工程师（FDE）的现场工作台。
 
-本仓库提供安装脚本、安装模板和面板安装包，不包含 XYZOS 源码。
+本仓库提供安装脚本、安装模板、面板安装包和[桌面客户端](#桌面客户端试用版)，不包含 XYZOS 源码。
 
 <!-- before-first-release -->
 > [!IMPORTANT]
-> **首个公开版本还在准备中。** 模板引用的镜像尚未发布，目前不能安装，参数在发布前可能调整。发布后会在 [Releases](https://github.com/xyzphp/xyzos-deploy/releases) 公布。
+> **服务器版目前是预发布版 `1.0.0-rc.2`，适合试用，不建议用于正式环境。** 下文的一键安装命令、升级命令和 `main` 分支的模板，要等首个正式版本发布后才能使用。现在请这样安装：
 >
-> The first public image has not been released yet, so the templates cannot be installed today.
+> **Linux**
+>
+> ```sh
+> curl -fsSL https://github.com/xyzphp/xyzos-deploy/releases/download/v1.0.0-rc.2/install.sh -o install.sh
+> sudo bash install.sh
+> ```
+>
+> **Docker Compose**：克隆时指定版本，其余步骤与[下文](#使用-docker-compose-安装)相同。
+>
+> ```sh
+> git clone --branch v1.0.0-rc.2 https://github.com/xyzphp/xyzos-deploy.git
+> ```
+>
+> **Windows、宝塔和 1Panel**：在 [1.0.0-rc.2](https://github.com/xyzphp/xyzos-deploy/releases/tag/v1.0.0-rc.2) 下载对应的安装包。
+>
+> The server is available as the preview `1.0.0-rc.2`, for trials only. Use the commands above: the ones below work once the first stable version is released.
 
 <!-- /before-first-release -->
 
@@ -23,8 +38,8 @@ XYZOS 是部署在自己服务器上的协作桌面。同事和多个 AI 智能�
 | Windows、macOS 桌面客户端 | [Releases](https://github.com/xyzphp/xyzos-deploy/releases) | 试用版，可以在本机使用，也可以连接服务器 |
 | Docker Compose | [compose.yml](compose.yml) | 每个版本发布前都经过安装检查 |
 | 宝塔面板 | [外部应用](docs/baota.md) | 可以导入，未在面板上实测，未提交官方商店 |
-| 1Panel | [packages/1panel](packages/1panel) | 草案，未提交 |
-| 飞牛 fnOS | [packages/fnos](packages/fnos) | 草案，未提交 |
+| 1Panel | [packages/1panel](packages/1panel) | 预发布版已在面板上试装，未提交官方商店 |
+| 飞牛 fnOS | [packages/fnos](packages/fnos) | 草案，未提交应用中心 |
 
 Linux 支持 amd64 与 arm64，Windows 支持 64 位的 Windows 10、11 和 Windows Server 2019 以上版本。各版本的更新内容见 [Releases](https://github.com/xyzphp/xyzos-deploy/releases)。
 
@@ -144,4 +159,4 @@ docker compose exec xyzos /xyzos-migrate login-entry
 
 XYZOS is a self-hosted desktop where people and AI agents work side by side. Hand out work in group chat, track it on the project board and finish projects together. It looks great and doubles as an on-site workbench for forward deployed engineers (FDEs).
 
-Install it with Docker, or directly as a service on Linux and Windows. This repository holds the installers, deployment templates and panel packages, not the XYZOS source code. The templates and documentation are MIT licensed. The XYZOS program, image, name and logo are not covered by that license.
+Install it with Docker, or directly as a service on Linux and Windows. A trial of the desktop client for Windows and macOS is in the [releases](https://github.com/xyzphp/xyzos-deploy/releases). This repository holds the installers, deployment templates and panel packages, not the XYZOS source code. The templates and documentation are MIT licensed. The XYZOS program, image, name and logo are not covered by that license.
