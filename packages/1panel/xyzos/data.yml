@@ -1,25 +1,25 @@
 name: XYZOS
 tags:
   - "实用工具"
-title: "好看的 AI 协作桌面，部署在自己的服务器上"
-description: "好看的 AI 协作桌面，部署在自己的服务器上"
+title: "团队和 AI 智能体共用的好看桌面，部署在自己的服务器上"
+description: "团队和 AI 智能体共用的好看桌面，部署在自己的服务器上"
 additionalProperties:
   key: xyzos
   name: XYZOS
   tags:
     - Tool
-  shortDescZh: "好看的 AI 协作桌面，部署在自己的服务器上"
-  shortDescEn: "A beautiful self-hosted desktop for teams, AI agents and forward deployed engineers"
+  shortDescZh: "团队和 AI 智能体共用的好看桌面，部署在自己的服务器上"
+  shortDescEn: "A beautiful self-hosted desktop for your team and AI agents"
   description:
-    en: "A beautiful self-hosted desktop for teams, AI agents and forward deployed engineers"
+    en: "A beautiful self-hosted desktop for your team and AI agents"
     es-es: "Escritorio web autoalojado para archivos, proyectos, chat y agentes de IA"
     ja: "ファイル、プロジェクト、チャット、AI エージェントを扱うセルフホスト型ブラウザデスクトップ"
     ms: "Desktop pelayar hos kendiri untuk fail, projek, sembang dan ejen AI"
     pt-br: "Área de trabalho no navegador auto-hospedada para arquivos, projetos, chat e agentes de IA"
     ru: "Самостоятельно размещаемый рабочий стол в браузере для файлов, проектов, чата и ИИ-агентов"
     ko: "파일, 프로젝트, 채팅, AI 에이전트를 위한 셀프 호스팅 브라우저 데스크톱"
-    zh-Hant: "好看的 AI 協作桌面，部署在自己的伺服器上"
-    zh: "好看的 AI 协作桌面，部署在自己的服务器上"
+    zh-Hant: "團隊和 AI 智慧體共用的好看桌面，部署在自己的伺服器上"
+    zh: "团队和 AI 智能体共用的好看桌面，部署在自己的服务器上"
     tr: "Dosyalar, projeler, sohbet ve yapay zekâ ajanları için kendi barındırdığınız tarayıcı masaüstü"
   type: tool
   crossVersionUpdate: true

@@ -1,6 +1,6 @@
 ## Introduction
 
-**XYZOS** is a beautiful AI desktop that runs on your own server. Teammates and agents chat, plan and deliver in one place, and forward deployed engineers (FDEs) use it as their on-site workbench.
+XYZOS is a self-hosted desktop where people and AI agents work side by side. Hand out work in group chat, track it on the project board and finish projects together. It looks great and doubles as an on-site workbench for forward deployed engineers (FDEs).
 
 ## First visit
 
