@@ -151,7 +151,7 @@ docker compose exec xyzos /xyzos-migrate login-entry
 
 ## 许可
 
-本仓库的模板、脚本和文档采用 [MIT 许可证](LICENSE)。XYZOS 程序和镜像、名称与标识不在 MIT 许可范围内，使用条款随首个公开版本发布。
+本仓库的模板、脚本和文档采用 [MIT 许可证](LICENSE)。XYZOS 程序和镜像、名称与标识不在 MIT 许可范围内，使用条款见[用户协议](https://xyzphp.com/website/legal/terms.html)，数据处理方式见[隐私说明](https://xyzphp.com/website/legal/privacy.html)。
 
 ---
 
@@ -159,4 +159,4 @@ docker compose exec xyzos /xyzos-migrate login-entry
 
 XYZOS is a self-hosted desktop where people and AI agents work side by side. Hand out work in group chat, track it on the project board and finish projects together. It looks great and doubles as an on-site workbench for forward deployed engineers (FDEs).
 
-Install it with Docker, or directly as a service on Linux and Windows. A trial of the desktop client for Windows and macOS is in the [releases](https://github.com/xyzphp/xyzos-deploy/releases). This repository holds the installers, deployment templates and panel packages, not the XYZOS source code. The templates and documentation are MIT licensed. The XYZOS program, image, name and logo are not covered by that license.
+Install it with Docker, or directly as a service on Linux and Windows. A trial of the desktop client for Windows and macOS is in the [releases](https://github.com/xyzphp/xyzos-deploy/releases). This repository holds the installers, deployment templates and panel packages, not the XYZOS source code. The templates and documentation are MIT licensed. The XYZOS program, image, name and logo are not covered by that license. See the [terms of use](https://xyzphp.com/website/legal/terms.html) and the [privacy notice](https://xyzphp.com/website/legal/privacy.html).
