@@ -1,6 +1,6 @@
 ## Introduction
 
-XYZOS is a self-hosted desktop where people and AI agents work side by side. Hand out work in group chat, track it on the project board and finish projects together. It looks great and doubles as an on-site workbench for forward deployed engineers (FDEs).
+XYZOS is a full-stack delivery workbench for forward deployed engineers (FDEs). Connect customer data, turn it into forms, reports and APIs, write code with AI agents, then deploy and run it on the customer’s server. Your team and its agents share one beautiful desktop from the first request to launch.
 
 ## First visit
 

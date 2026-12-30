@@ -1,7 +1,7 @@
 appname=xyzos
 version=1.0.0
 display_name=XYZOS
-desc=团队和 AI 智能体共用的好看桌面，部署在自己的服务器上，管理项目、聊天和文件。
+desc=FDE 的全栈交付工作台。接上业务数据做成应用，和 AI 智能体一起写代码，再部署和运维。
 source=thirdparty
 platform=x86
 maintainer=xyzphp

@@ -2,7 +2,7 @@
 
 <img src="assets/icons/xyzos-256.png" alt="XYZOS" width="96">
 
-XYZOS 是部署在自己服务器上的协作桌面。同事和多个 AI 智能体在群里派活，在看板上跟进，一起把项目做完。界面好看，也是前线部署工程师（FDE）的现场工作台。
+XYZOS 是给前线部署工程师（FDE）的全栈交付工作台。接上客户的数据，做成表单、报表和接口，和 AI 智能体一起写代码，再部署到客户的服务器上运维。团队和多个智能体共用一张好看的桌面，从需求到上线都在这里做完。
 
 本仓库提供安装脚本、安装模板、面板安装包和[桌面客户端](#桌面客户端试用版)，不包含 XYZOS 源码。
 
@@ -157,6 +157,6 @@ docker compose exec xyzos /xyzos-migrate login-entry
 
 **English**
 
-XYZOS is a self-hosted desktop where people and AI agents work side by side. Hand out work in group chat, track it on the project board and finish projects together. It looks great and doubles as an on-site workbench for forward deployed engineers (FDEs).
+XYZOS is a full-stack delivery workbench for forward deployed engineers (FDEs). Connect customer data, turn it into forms, reports and APIs, write code with AI agents, then deploy and run it on the customer’s server. Your team and its agents share one beautiful desktop from the first request to launch.
 
 Install it with Docker, or directly as a service on Linux and Windows. A trial of the desktop client for Windows and macOS is in the [releases](https://github.com/xyzphp/xyzos-deploy/releases). This repository holds the installers, deployment templates and panel packages, not the XYZOS source code. The templates and documentation are MIT licensed. The XYZOS program, image, name and logo are not covered by that license. See the [terms of use](https://xyzphp.com/website/legal/terms.html) and the [privacy notice](https://xyzphp.com/website/legal/privacy.html).
