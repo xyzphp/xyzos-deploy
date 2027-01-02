@@ -8,24 +8,24 @@ XYZOS 是给前线部署工程师（FDE）的全栈交付工作台。接上客�
 
 <!-- before-first-release -->
 > [!IMPORTANT]
-> **服务器版目前是预发布版 `1.0.0-rc.3`，适合试用，不建议用于正式环境。** 下文的一键安装命令、升级命令和 `main` 分支的模板，要等首个正式版本发布后才能使用。现在请这样安装：
+> **服务器版目前是预发布版 `1.0.0-rc.4`，适合试用，不建议用于正式环境。** 下文的一键安装命令、升级命令和 `main` 分支的模板，要等首个正式版本发布后才能使用。现在请这样安装：
 >
 > **Linux**
 >
 > ```sh
-> curl -fsSL https://github.com/xyzphp/xyzos-deploy/releases/download/v1.0.0-rc.3/install.sh -o install.sh
+> curl -fsSL https://github.com/xyzphp/xyzos-deploy/releases/download/v1.0.0-rc.4/install.sh -o install.sh
 > sudo bash install.sh
 > ```
 >
 > **Docker Compose**：克隆时指定版本，其余步骤与[下文](#使用-docker-compose-安装)相同。
 >
 > ```sh
-> git clone --branch v1.0.0-rc.3 https://github.com/xyzphp/xyzos-deploy.git
+> git clone --branch v1.0.0-rc.4 https://github.com/xyzphp/xyzos-deploy.git
 > ```
 >
-> **Windows、宝塔和 1Panel**：在 [1.0.0-rc.3](https://github.com/xyzphp/xyzos-deploy/releases/tag/v1.0.0-rc.3) 下载对应的安装包，桌面客户端也在同一页。
+> **Windows、宝塔和 1Panel**：在 [1.0.0-rc.4](https://github.com/xyzphp/xyzos-deploy/releases/tag/v1.0.0-rc.4) 下载对应的安装包，桌面客户端也在同一页。
 >
-> The server is available as the preview `1.0.0-rc.3`, for trials only. Use the commands above: the ones below work once the first stable version is released.
+> The server is available as the preview `1.0.0-rc.4`, for trials only. Use the commands above: the ones below work once the first stable version is released.
 
 <!-- /before-first-release -->
 
