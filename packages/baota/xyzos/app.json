@@ -6,17 +6,15 @@
     "appTypeCN": "实用工具",
     "appversion": [
         {
-            "m_version": "1",
-            "s_version": [
-                "0.0"
-            ]
+            "m_version": "1.0.0-rc.4",
+            "s_version": []
         }
     ],
     "appdesc": "FDE 的全栈交付工作台。接上业务数据做成应用，和 AI 智能体一起写代码，再部署和运维。",
     "appstatus": 1,
     "home": "https://github.com/xyzphp/xyzos-deploy",
     "help": "https://github.com/xyzphp/xyzos-deploy#readme",
-    "updateat": 0,
+    "updateat": 1798866038,
     "reuse": true,
     "cpu": 0,
     "mem": 0,
